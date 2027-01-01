@@ -1,8 +1,25 @@
-const CACHE_NAME = 'hoctapmienphi-v6';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'hoctapmienphi-v7';
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
+const ASSETS = [
+  './',
+  './index.html',
+  './data-sgk.js',
+  './data-quiz.js',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
+];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
+  e.waitUntil(
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(ASSETS);
+      try {
+        const res = await fetch(THREE_URL, { mode: 'cors' });
+        if (res && res.ok) await cache.put(THREE_URL, res.clone());
+      } catch (_err) {}
+    })
+  );
   self.skipWaiting();
 });
 
@@ -17,15 +34,37 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const req = e.request;
-  if (req.mode === 'navigate' || req.url.endsWith('index.html')) {
+  const url = req.url;
+  const isNetworkFirst =
+    req.mode === 'navigate' ||
+    url.endsWith('.html') ||
+    url.endsWith('.js') ||
+    url.endsWith('.json') ||
+    url === THREE_URL;
+
+  if (isNetworkFirst) {
     e.respondWith(
       fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+        }
         return res;
-      }).catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+      }).catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)))
     );
     return;
   }
-  e.respondWith(caches.match(req).then((r) => r || fetch(req)));
+
+  e.respondWith(
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+        }
+        return res;
+      });
+    })
+  );
 });

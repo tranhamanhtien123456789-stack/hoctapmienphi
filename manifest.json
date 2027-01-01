@@ -1,9 +1,25 @@
 {
-  "name": "HocTapMienPhi — Nền tảng Học tập THPT Miễn phí",
+  "name": "HocTapMienPhi — Học tập THPT Miễn phí",
   "short_name": "HocTapMienPhi",
-  "start_url": "./index.html",
+  "description": "Nền tảng học tập THPT miễn phí (Lớp 10–12): SGK GDPT 2018, Gia sư AI, Phòng Lab STEM 3D, Luyện tập & Vườn Cây Tri Thức.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#F2EEE5",
+  "background_color": "#FAF8F3",
   "theme_color": "#0F766E",
-  "description": "Website học tập THPT miễn phí (Lớp 10, 11, 12): SGK Kết nối tri thức, Phòng Lab Khoa học ảo 3D, Luyện tập 4 định dạng, Gia sư AI và Vườn Cây Tri Thức."
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
