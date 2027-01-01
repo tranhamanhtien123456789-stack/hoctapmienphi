@@ -69,6 +69,181 @@ html.dark {
   --shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
 }
 
+/* Dấu ấn riêng HocTapMienPhi: Giao diện Bảng xanh lớp học (Chalkboard) */
+html.chalkboard {
+  --bg: #122620;
+  --bg-dot: rgba(242, 245, 238, 0.065);
+  --surface: #18322A;
+  --surface-alt: #1E3E34;
+  --border: #2C5347;
+  --text: #F2F5EE;
+  --text-muted: #B6CEC5;
+  --primary: #F5C451;
+  --primary-hover: #E0AE3B;
+  --primary-soft: rgba(245, 196, 81, 0.18);
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.2);
+  --indigo: #93C5FD;
+  --indigo-soft: rgba(147, 197, 253, 0.18);
+  --danger: #FCA5A5;
+  --danger-soft: rgba(252, 165, 165, 0.18);
+  --success: #6EE7B7;
+  --success-soft: rgba(110, 231, 183, 0.18);
+  --shadow: 0 6px 22px rgba(5, 14, 11, 0.42);
+}
+html.chalkboard .btn-primary { color: #122620; font-weight: 700; }
+html.chalkboard .brand-logo { background: #F5C451; color: #122620; }
+html.chalkboard .side-nav.active, html.chalkboard .mob-nav.active { color: #F5C451; }
+
+/* Dễ tiếp cận: Cỡ chữ linh hoạt & khung focus rõ ràng */
+:root { --font-scale: 1; }
+html { font-size: calc(16px * var(--font-scale)); }
+body { font-size: 0.94rem; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Dải 4 Tính năng Độc quyền trên Trang chủ */
+.unique-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .unique-strip-grid { grid-template-columns: 1fr; }
+}
+.unique-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
+  min-height: 68px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.15s ease, background-color 0.18s ease;
+}
+.unique-tile:hover {
+  border-color: var(--primary);
+  background: var(--surface-alt);
+  transform: translateY(-1px);
+}
+.unique-tile-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  background: var(--primary-soft);
+}
+.unique-tile-title { font-weight: 700; font-size: 0.93rem; line-height: 1.25; }
+.unique-tile-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; line-height: 1.35; }
+
+/* Overlay chung cho các tính năng độc quyền (Feynman, Domino, Cram) */
+.unique-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: var(--bg);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 14px 80px;
+}
+.unique-shell {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.domino-node {
+  position: relative;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+}
+.domino-node.status-ok { border-color: var(--success); }
+.domino-node.status-gap { border-color: var(--danger); }
+.domino-arrow {
+  text-align: center;
+  font-size: 18px;
+  color: var(--text-muted);
+  margin: 4px 0;
+  user-select: none;
+}
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+}
+.heatmap-cell {
+  padding: 7px 6px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 11.5px;
+  border: 1px solid var(--border);
+}
+.heatmap-cell.hm-good { background: var(--success-soft); border-color: var(--success); }
+.heatmap-cell.hm-rush { background: var(--danger-soft); border-color: var(--danger); }
+.heatmap-cell.hm-stuck { background: var(--amber-soft); border-color: var(--amber); }
+.heatmap-cell.hm-wrong { background: var(--surface-alt); border-color: var(--danger); }
+.stuck-nudge {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  border: 1.5px solid var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+}
+
+/* V11: La bàn Điểm mục tiêu, Lịch ôn thi, Máy soi Rubric */
+.goal-bar-track {
+  height: 9px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+.goal-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.25s ease;
+}
+.rubric-hit {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--success-soft);
+  border: 1px solid var(--success);
+  font-size: 0.88rem;
+}
+.rubric-miss {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+  font-size: 0.88rem;
+}
+.plan-day-card {
+  padding: 12px 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+}
+.plan-day-card.done {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 body {
@@ -612,6 +787,7 @@ canvas.sim-canvas {
   </div>
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
   <div id="quiz-fullscreen" class="quiz-fullscreen hidden"></div>
+  <div id="unique-feature-overlay" class="unique-overlay hidden" role="dialog" aria-modal="true"></div>
   <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div id="modal-content" class="modal-card ed-card"></div>
   </div>
@@ -669,7 +845,9 @@ canvas.sim-canvas {
           </button>
           <button id="pwa-install-btn-top" class="btn btn-outline btn-xs hidden" title="Cài đặt ứng dụng về màn hình chính" aria-label="Cài ứng dụng">📲 Cài app</button>
           <button id="topbar-account-btn" class="btn btn-primary btn-xs" title="Đăng nhập / Hồ sơ học tập" aria-label="Đăng nhập">👤 <span class="acc-btn-label">Đăng nhập</span></button>
-          <button id="theme-toggle-btn" class="icon-btn" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển Sáng Tối">🌙</button>
+          <button id="guide-open-btn" class="icon-btn" title="Hướng dẫn sử dụng HocTapMienPhi" aria-label="Hướng dẫn sử dụng">❓</button>
+          <button id="font-scale-btn" class="icon-btn" title="Đổi cỡ chữ dễ đọc (100% / 112% / 122% / 95%)" aria-label="Đổi cỡ chữ" style="font-weight:700;font-size:12px;">A+</button>
+          <button id="theme-toggle-btn" class="icon-btn" title="Đổi giao diện: Sáng / Bảng xanh / Tối" aria-label="Đổi giao diện">🌙</button>
         </div>
       </header>
 
@@ -2040,14 +2218,27 @@ canvas.sim-canvas {
   }
 
   function updateChrome() {
-    const isDark = state.theme === 'dark';
-    document.documentElement.classList.toggle('dark', isDark);
+    const theme = ['light', 'chalkboard', 'dark'].includes(state.theme) ? state.theme : 'light';
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.classList.toggle('chalkboard', theme === 'chalkboard');
+    document.documentElement.classList.toggle('light', theme === 'light');
+    const scale = [0.95, 1, 1.12, 1.22].includes(Number(state.fontScale)) ? Number(state.fontScale) : 1;
+    document.documentElement.style.setProperty('--font-scale', String(scale));
     const streakEl = document.getElementById('hdr-streak');
     const coinsEl = document.getElementById('hdr-coins');
     const themeBtn = document.getElementById('theme-toggle-btn');
+    const fontBtn = document.getElementById('font-scale-btn');
     if (streakEl) streakEl.textContent = state.streak;
     if (coinsEl) coinsEl.textContent = state.coins;
-    if (themeBtn) themeBtn.textContent = isDark ? '☀️' : '🌙';
+    if (themeBtn) {
+      themeBtn.textContent = theme === 'chalkboard' ? '🟩' : (theme === 'dark' ? '☀️' : '🌙');
+      const themeNames = { light: 'Sáng giấy vở', chalkboard: 'Bảng xanh lớp học', dark: 'Tối ôn thi' };
+      themeBtn.title = `Giao diện hiện tại: ${themeNames[theme]} (bấm để đổi)`;
+    }
+    if (fontBtn) {
+      fontBtn.textContent = scale > 1.15 ? 'A++' : (scale > 1 ? 'A+' : (scale < 1 ? 'A-' : 'Aa'));
+      fontBtn.title = `Cỡ chữ hiện tại: ${Math.round(scale * 100)}% (bấm để đổi)`;
+    }
 
     const user = global.API ? global.API.getSavedUser() : null;
     const nameEl = document.getElementById('sidebar-user-name');
@@ -2407,6 +2598,7 @@ canvas.sim-canvas {
             <button class="btn btn-primary" onclick="AppRouter.navigate('textbook')">📚 Mở Thư viện SGK</button>
             <button class="btn btn-outline" onclick="AppRouter.navigate('ai')">✨ Hỏi Gia sư AI</button>
             <button class="btn btn-outline" onclick="AppRouter.navigate('lab')">🧪 Phòng Lab STEM</button>
+            <button class="btn btn-outline" onclick="GuideModule.open(0)">❓ Hướng dẫn nhanh</button>
           </div>
         </section>
 
@@ -2430,6 +2622,67 @@ canvas.sim-canvas {
           </div>
         </section>
       </div>
+
+      <section class="ed-card mb-3">
+        <div class="row-between mb-2" style="gap:8px;flex-wrap:wrap;">
+          <div>
+            <span class="badge badge-amber">✨ Chỉ có tại HocTapMienPhi</span>
+            <h3 class="font-editorial" style="margin:4px 0 0;font-size:17px;">Bộ 7 Công cụ Học nhanh &amp; Bắt đúng bệnh</h3>
+          </div>
+          <span class="muted" style="font-size:12px;">1 chạm mở ngay • 100% offline</span>
+        </div>
+        <div class="unique-strip-grid">
+          <button type="button" class="unique-tile" onclick="GoalCompassModule.open()">
+            <span class="unique-tile-ico">🎯</span>
+            <span>
+              <div class="unique-tile-title">La bàn Điểm mục tiêu</div>
+              <div class="unique-tile-sub">Chọn khối thi (A00, D01...) để soi môn đang thiếu điểm &amp; chia thời gian ôn.</div>
+            </span>
+          </button>
+          <button type="button" class="unique-tile" onclick="ExamPlannerModule.open()">
+            <span class="unique-tile-ico">📅</span>
+            <span>
+              <div class="unique-tile-title">Lịch Ôn Thi Tự Động</div>
+              <div class="unique-tile-sub">Chia thực đơn từng ngày từ Sổ lỗi sai &amp; Domino, có nút Dời lịch 1 ngày.</div>
+            </span>
+          </button>
+          <button type="button" class="unique-tile" onclick="RubricScannerModule.open()">
+            <span class="unique-tile-ico">🔍</span>
+            <span>
+              <div class="unique-tile-title">Soi Từ Khóa Tự Luận</div>
+              <div class="unique-tile-sub">Tô xanh ý ăn điểm &amp; tô đỏ đúng chỗ hay bị trừ điểm oan theo biểu điểm.</div>
+            </span>
+          </button>
+          <button type="button" class="unique-tile" onclick="FeynmanModule.open()">
+            <span class="unique-tile-ico">🎓</span>
+            <span>
+              <div class="unique-tile-title">Đổi vai làm Thầy</div>
+              <div class="unique-tile-sub">Bắt lỗi lời giải sai kinh điển của Học trò AI, nhớ sâu gấp 3 lần.</div>
+            </span>
+          </button>
+          <button type="button" class="unique-tile" onclick="DominoModule.open()">
+            <span class="unique-tile-ico">🦴</span>
+            <span>
+              <div class="unique-tile-title">X-Quang Mất Gốc</div>
+              <div class="unique-tile-sub">Truy chuỗi Domino Lớp 10 → 11 → 12 để soi đúng mắt xích bị hổng.</div>
+            </span>
+          </button>
+          <button type="button" class="unique-tile" onclick="CramModule.open()">
+            <span class="unique-tile-ico">⚡</span>
+            <span>
+              <div class="unique-tile-title">Kén Cấp Cứu 10 Phút</div>
+              <div class="unique-tile-sub">Ôn gấp trước giờ kiểm tra: Công thức + Bẫy hay sai + 5 câu bắn nhanh.</div>
+            </span>
+          </button>
+          <button type="button" class="unique-tile" onclick="QuizModule.openTimeMode()">
+            <span class="unique-tile-ico">⏱️</span>
+            <span>
+              <div class="unique-tile-title">Phòng thi Soi thời gian</div>
+              <div class="unique-tile-sub">Nhắc sa lầy &gt;75s, âm báo phòng thi &amp; Bản đồ nhiệt tốc độ từng câu.</div>
+            </span>
+          </button>
+        </div>
+      </section>
 
       ${state.lastLesson ? `
         <section class="ed-card mb-3 row-between">
@@ -6395,9 +6648,13 @@ canvas.sim-canvas {
   let viewMode = 'single'; // 'single' | 'all'
   let sessionStartTs = 0;
   let timerHandle = null;
+  let qTickerHandle = null;
   let remainingSec = 0;
   let lastGraded = null;
   let reviewingAttempt = null;
+  let questionTimers = {};
+  let examSoundEnabled = false;
+  let chimedMarks = {};
 
   const LEVEL_NAMES = {
     auto: 'AI tự đề xuất',
@@ -6933,8 +7190,49 @@ canvas.sim-canvas {
     global.AppRouter.navigate('quiz');
   }
 
+  function playExamChime(kind) {
+    if (!examSoundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = kind === 'end' ? [523.25, 659.25, 783.99] : (kind === 'warn1' ? [659.25, 587.33] : [587.33]);
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.22 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.22 + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.22);
+        osc.stop(ctx.currentTime + i * 0.22 + 0.21);
+      });
+    } catch (_) {}
+  }
+
+  function startQuestionTicker() {
+    if (qTickerHandle) clearInterval(qTickerHandle);
+    qTickerHandle = setInterval(() => {
+      if (lastGraded || !activeQuestions.length) return;
+      const q = activeQuestions[currentIdx];
+      if (!q) return;
+      questionTimers[q.id] = (questionTimers[q.id] || 0) + 1;
+      const sec = questionTimers[q.id];
+      const badge = document.getElementById('q-elapsed-badge');
+      if (badge) badge.textContent = `⏱️ Câu này: ${sec}s`;
+      const nudge = document.getElementById('q-stuck-nudge');
+      if (nudge && sec >= 75 && nudge.classList.contains('hidden')) {
+        nudge.classList.remove('hidden');
+      }
+    }, 1000);
+  }
+
   function stopTimer() {
     if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+    if (qTickerHandle) { clearInterval(qTickerHandle); qTickerHandle = null; }
   }
 
   function saveInProgress() {
@@ -7238,6 +7536,9 @@ canvas.sim-canvas {
     lastGraded = null;
     reviewingAttempt = null;
     sessionStartTs = Date.now();
+    questionTimers = {};
+    chimedMarks = {};
+    activeQuestions.forEach((q) => { questionTimers[q.id] = 0; });
 
     // Update seen history
     hist.seen = Array.from(new Set([...(hist.seen || []), ...activeQuestions.filter((q) => !q.isAIGenerated).map((q) => q.id)]));
@@ -7251,13 +7552,25 @@ canvas.sim-canvas {
         remainingSec--;
         const el = document.getElementById('quiz-timer-badge');
         if (el) el.textContent = `⏱️ ${formatClock(Math.max(0, remainingSec))}`;
+        if (remainingSec === 300 && !chimedMarks.m5) {
+          chimedMarks.m5 = true;
+          playExamChime('warn5');
+          global.UI.showToast('🔔 Còn 5 phút làm bài thi!', 'info');
+        }
+        if (remainingSec === 60 && !chimedMarks.m1) {
+          chimedMarks.m1 = true;
+          playExamChime('warn1');
+          global.UI.showToast('🔔 Còn 1 phút cuối — kiểm tra lại các câu gắn cờ!', 'info');
+        }
         if (remainingSec <= 0) {
           stopTimer();
+          playExamChime('end');
           global.UI.showToast('⏰ Hết giờ thi thử! Hệ thống đang tự động nộp bài.', 'info');
           submitQuiz();
         }
       }, 1000);
     }
+    startQuestionTicker();
 
     renderQuizOverlay();
   }
@@ -7395,11 +7708,13 @@ canvas.sim-canvas {
             <div class="row-wrap" style="gap:6px;">
               <span class="badge badge-teal">Đã làm ${answeredCount}/${activeQuestions.length} (${pctDone}%)</span>
               ${config.mode === 'exam' && !gradedResult ? `<span id="quiz-timer-badge" class="badge badge-amber font-mono-num">⏱️ ${formatClock(Math.max(0, remainingSec))}</span>` : ''}
+              ${!gradedResult && isSingle && activeQuestions[currentIdx] ? `<span id="q-elapsed-badge" class="badge badge-slate font-mono-num">⏱️ Câu này: ${questionTimers[activeQuestions[currentIdx].id] || 0}s</span>` : ''}
               ${reviewingAttempt ? '<span class="badge badge-indigo">👁️ Chế độ xem lại bài cũ</span>' : ''}
             </div>
             <h2 class="font-editorial" style="margin:4px 0 0;font-size:19px;">${MODE_NAMES[config.mode] || 'Phòng Luyện tập'}</h2>
           </div>
           <div class="row-wrap" style="gap:6px;">
+            ${!gradedResult && config.mode === 'exam' ? `<button type="button" class="btn btn-outline btn-sm" onclick="QuizModule.toggleExamSound()" title="Bật/tắt âm báo phòng thi (tắt mặc định)">${examSoundEnabled ? '🔔 Âm báo: Bật' : '🔇 Âm báo: Tắt'}</button>` : ''}
             ${!gradedResult ? `<button type="button" class="btn btn-outline btn-sm" onclick="QuizModule.toggleMode()">${isSingle ? 'Xem tất cả' : 'Xem từng câu'}</button>` : ''}
             <button type="button" class="btn btn-outline btn-sm" onclick="QuizModule.close()">Thoát</button>
           </div>
@@ -7425,6 +7740,21 @@ canvas.sim-canvas {
               <div class="mt-3" style="padding:10px 12px;border-radius:10px;background:var(--primary-soft);font-size:13px;line-height:1.5;white-space:pre-line;">
                 <strong>🤖 Nhận xét &amp; Gợi ý từ AI Gia sư:</strong>\n${global.UI.escapeHTML(gradedResult.aiSummary)}
               </div>` : ''}
+            ${gradedResult.timeHeatmap ? `
+              <div class="mt-3" style="padding:12px;border-radius:12px;background:var(--surface-alt);border:1px solid var(--border);">
+                <div class="row-between mb-2" style="gap:6px;flex-wrap:wrap;">
+                  <strong style="font-size:13.5px;">⏱️ Bản đồ nhiệt Thời gian phòng thi</strong>
+                  <span class="muted" style="font-size:12px;">TB: ${gradedResult.timeHeatmap.avgSec}s/câu • ⚡ Vội sai (&lt;6s): ${gradedResult.timeHeatmap.rushedWrong.length} • 🐢 Sa lầy (&gt;60s): ${gradedResult.timeHeatmap.stuckList.length}</span>
+                </div>
+                <div class="heatmap-grid">
+                  ${gradedResult.timeHeatmap.items.map((it) => `
+                    <div class="heatmap-cell ${it.cls}" title="Câu ${it.idx + 1}: ${it.sec} giây — ${it.tag}">
+                      <div style="font-weight:700;">C${it.idx + 1} ${it.isCorrect ? '✅' : '❌'}</div>
+                      <div class="font-mono-num" style="font-size:11px;">${it.sec}s</div>
+                    </div>`).join('')}
+                </div>
+                <div class="mt-2" style="font-size:12.5px;line-height:1.45;">${global.UI.escapeHTML(gradedResult.timeHeatmap.advice)}</div>
+              </div>` : ''}
           </div>` : `
           <div style="display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:8px;">
             ${activeQuestions.map((q, i) => {
@@ -7434,6 +7764,12 @@ canvas.sim-canvas {
               return `<button type="button" onclick="QuizModule.go(${i})" style="min-width:36px;height:34px;border-radius:10px;border:1.5px solid ${cur ? 'var(--primary)' : (flg ? '#D97706' : (done ? '#10B981' : 'var(--border)'))};background:${cur ? 'var(--primary)' : (done ? 'rgba(16,185,129,0.16)' : 'var(--surface)')};color:${cur ? '#fff' : 'var(--ink)'};font-weight:700;font-size:12px;flex-shrink:0;cursor:pointer;">${i + 1}${flg ? '🚩' : ''}</button>`;
             }).join('')}
           </div>`}
+
+        ${!gradedResult && isSingle && activeQuestions[currentIdx] ? `
+          <div id="q-stuck-nudge" class="stuck-nudge ${(questionTimers[activeQuestions[currentIdx].id] || 0) >= 75 ? '' : 'hidden'}">
+            <span>⏱️ Bạn đã dừng ở câu này hơn 75 giây — nên gắn cờ 🚩 rồi chuyển câu để tránh sa lầy phòng thi.</span>
+            ${currentIdx < activeQuestions.length - 1 ? `<button type="button" class="btn btn-outline btn-xs" onclick="QuizModule.flagAndNext('${activeQuestions[currentIdx].id}')">🚩 Gắn cờ &amp; Câu tiếp</button>` : ''}
+          </div>` : ''}
 
         <div class="stack-md">
           ${isSingle
@@ -7606,7 +7942,32 @@ canvas.sim-canvas {
       : `Bạn đạt ${percent}% (${score}/${maxScore} điểm trong ${elapsedLabel}).` +
         (uniqueWeak.length ? `\n• Kiến thức cần củng cố ngay: ${uniqueWeak.join(', ')}.\n• Gợi ý: đọc lại giải thích chi tiết bên dưới rồi bấm "Ôn phần yếu" ở màn hình chính.` : '');
 
-    const graded = { score, maxScore, percent, elapsedLabel, aiSummary, results };
+    const hmItems = activeQuestions.map((q, idx) => {
+      const sec = Math.max(0, Math.round(questionTimers[q.id] || 0));
+      const rItem = results[idx];
+      const ok = Boolean(rItem && rItem.isCorrect);
+      let cls = ok ? 'hm-good' : 'hm-wrong';
+      let tag = ok ? 'Nhịp chuẩn' : 'Chưa đúng';
+      if (!ok && sec > 0 && sec < 6) { cls = 'hm-rush'; tag = 'Làm vội (<6s)'; }
+      else if (sec > 60) { cls = 'hm-stuck'; tag = 'Sa lầy (>60s)'; }
+      return { idx, questionId: q.id, sec, isCorrect: ok, cls, tag };
+    });
+    const rushedWrong = hmItems.filter((x) => !x.isCorrect && x.sec > 0 && x.sec < 6);
+    const stuckList = hmItems.filter((x) => x.sec > 60);
+    const totalTracked = hmItems.reduce((s, x) => s + x.sec, 0);
+    const avgSec = activeQuestions.length ? Math.round((totalTracked > 0 ? totalTracked : elapsedSec) / activeQuestions.length) : 0;
+    const adviceParts = [];
+    if (rushedWrong.length) adviceParts.push(`⚡ Bạn làm vội (<6 giây) và sai ở câu ${rushedWrong.map((x) => x.idx + 1).join(', ')} — hãy đọc kỹ từ phủ định/đơn vị trước khi chốt.`);
+    if (stuckList.length) adviceParts.push(`🐢 Bạn sa lầy (>60 giây) ở câu ${stuckList.map((x) => x.idx + 1).join(', ')} — phòng thi thật nên gắn cờ 🚩 bỏ qua trước để không mất điểm các câu dễ phía sau.`);
+    if (!adviceParts.length) adviceParts.push('🎯 Nhịp phân bổ thời gian khá đều, không có câu nào làm quá vội hay sa lầy quá lâu.');
+    const timeHeatmap = {
+      avgSec,
+      rushedWrong: rushedWrong.map((x) => x.idx + 1),
+      stuckList: stuckList.map((x) => x.idx + 1),
+      items: hmItems,
+      advice: adviceParts.join(' ')
+    };
+    const graded = { score, maxScore, percent, elapsedLabel, aiSummary, timeHeatmap, results };
 
     // Save full attempt for review & analytics
     hist.attempts.unshift({
@@ -7751,6 +8112,24 @@ canvas.sim-canvas {
     closeWrongBook: () => { wbOpen = false; renderQuizLobby(); },
     setWbSubject: (s) => { wbSubjectFilter = s || 'all'; renderWrongBookView(); },
     startWrongBookReview,
+    toggleExamSound: () => {
+      examSoundEnabled = !examSoundEnabled;
+      if (examSoundEnabled) playExamChime('warn5');
+      renderQuizOverlay();
+    },
+    flagAndNext: (id) => {
+      flaggedIds.add(id);
+      if (currentIdx < activeQuestions.length - 1) currentIdx++;
+      saveInProgress();
+      renderQuizOverlay();
+    },
+    openTimeMode: () => {
+      config.mode = 'exam';
+      global.AppRouter.navigate('quiz');
+      global.UI.showToast('⏱️ Đã chọn sẵn chế độ Thi thử tính giờ có Bản đồ nhiệt thời gian!', 'info');
+    },
+    getQuestionTimers: () => ({ ...questionTimers }),
+    setQuestionTimerForTest: (id, sec) => { questionTimers[id] = sec; },
     submit: submitQuiz,
     close: closeQuiz
   };
@@ -7977,6 +8356,1848 @@ canvas.sim-canvas {
     topBtn?.addEventListener('click', triggerInstall);
   }
 
+
+/* ============================================================================
+   V10 UNIQUE MODULES — 100% OFFLINE, ZERO EXTERNAL LIBRARIES
+   1. FeynmanModule: Đổi vai làm Thầy — Bắt lỗi Học trò AI
+   2. DominoModule:  X-Quang Mất Gốc — Chuỗi Domino 10 -> 11 -> 12
+   3. CramModule:    Kén Cấp Cứu 10 Phút Trước Giờ Kiểm Tra
+============================================================================ */
+
+(function (global) {
+  function getAcctId() {
+    const u = global.API ? global.API.getSavedUser() : null;
+    return u ? (u.id || u.username || 'guest') : 'guest';
+  }
+  function closeUniqueOverlay() {
+    const ov = document.getElementById('unique-feature-overlay');
+    if (ov) { ov.classList.add('hidden'); ov.innerHTML = ''; }
+    if (global.CramModule && typeof global.CramModule._stopTimer === 'function') {
+      global.CramModule._stopTimer();
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 1. FEYNMAN MODULE — ĐỔI VAI LÀM THẦY (BẮT LỖI HỌC TRÒ AI)
+  // --------------------------------------------------------------------------
+  const FEYNMAN_CASES = [
+    {
+      id: 'feyn-math-1', subject: 'math', subjLabel: 'Toán 12', grade: 12,
+      title: 'Cực trị hàm số khi f\'(x) = 0',
+      studentWork: 'Em thấy hàm số y = x³ có đạo hàm y\' = 3x². Giải y\' = 0 được x = 0, vậy em kết luận x = 0 chắc chắn là điểm cực trị của hàm số ạ!',
+      choices: [
+        'Học trò quên kiểm tra điều kiện y\' đổi dấu qua x = 0 (3x² ≥ 0 nên không đổi dấu).',
+        'Học trò tính sai đạo hàm của x³ (phải là 2x²).',
+        'Hàm bậc ba luôn có ít nhất 1 cực trị nên kết luận đúng.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Điều kiện đủ để x₀ là điểm cực trị là đạo hàm f\'(x) phải ĐỔI DẤU khi đi qua x₀. Với y = x³, y\' = 3x² ≥ 0 với mọi x nên hàm số đồng biến trên ℝ và KHÔNG có cực trị.'
+    },
+    {
+      id: 'feyn-math-2', subject: 'math', subjLabel: 'Toán 11', grade: 11,
+      title: 'Giải phương trình logarit quên điều kiện',
+      studentWork: 'Để giải log₂(x - 1) + log₂(x + 1) = 3, em gộp thành log₂(x² - 1) = 3 ⇒ x² - 1 = 8 ⇒ x² = 9 ⇒ x = 3 hoặc x = -3. Vậy có 2 nghiệm ạ!',
+      choices: [
+        'Học trò tính 2³ = 8 bị sai, phải là 6.',
+        'Học trò quên đặt điều kiện xác định x - 1 > 0 (tức x > 1), nên nghiệm x = -3 phải loại.',
+        'Không thể gộp tổng hai logarit cùng cơ số thành logarit của tích.'
+      ],
+      correctIdx: 1,
+      teacherKey: 'Khi biến đổi log₂(x - 1) + log₂(x + 1) thành log₂(x² - 1), tập xác định đã bị mở rộng! Phải đặt điều kiện ban đầu x - 1 > 0 và x + 1 > 0 ⇒ x > 1, nên chỉ nhận nghiệm x = 3.'
+    },
+    {
+      id: 'feyn-math-3', subject: 'math', subjLabel: 'Toán 10', grade: 10,
+      title: 'Chia hai vế bất phương trình cho số âm',
+      studentWork: 'Giải bất phương trình -2x + 6 > 0: Em chuyển vế được -2x > -6, rồi chia cả hai vế cho -2 nên suy ra x > 3 ạ!',
+      choices: [
+        'Học trò chuyển vế +6 thành -6 bị sai dấu.',
+        'Học trò quên đổi chiều bất phương trình khi chia hai vế cho số âm (-2); đúng phải là x < 3.',
+        'Bất phương trình bậc nhất không thể có nghiệm âm.'
+      ],
+      correctIdx: 1,
+      teacherKey: 'Quy tắc vàng: nhân hoặc chia hai vế của bất phương trình với một SỐ ÂM thì PHẢI ĐỔI CHIỀU dấu bất phương trình (-2x > -6 ⇔ x < 3).'
+    },
+    {
+      id: 'feyn-phys-1', subject: 'phys', subjLabel: 'Vật lí 10', grade: 10,
+      title: 'Đẩy tủ nặng đứng yên có sinh công không?',
+      studentWork: 'Em đẩy chiếc tủ nặng bằng lực F = 100 N suốt 10 giây nhưng tủ vẫn đứng yên không nhúc nhích. Em thấy rất mỏi tay nên lực đẩy đã sinh công dương lớn ạ!',
+      choices: [
+        'Độ dịch chuyển d = 0 nên công cơ học A = F·d·cosα = 0 J (mỏi tay là do tiêu hao năng lượng sinh học trong cơ bắp).',
+        'Công sinh ra bằng 100 × 10 = 1000 J.',
+        'Lực ma sát đã sinh công dương thay cho lực đẩy.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Trong Vật lí, công cơ học A = F·d·cosα chỉ khác 0 khi vật CÓ DỊCH CHUYỂN (d ≠ 0) và lực không vuông góc với phương chuyển động. Tủ đứng yên ⇒ d = 0 ⇒ A = 0 J.'
+    },
+    {
+      id: 'feyn-phys-2', subject: 'phys', subjLabel: 'Vật lí 11', grade: 11,
+      title: 'Vận tốc và gia tốc ở vị trí cân bằng',
+      studentWork: 'Trong dao động điều hòa, khi vật đi qua vị trí cân bằng (x = 0) thì tốc độ đạt cực đại, nên gia tốc lúc đó cũng đạt giá trị cực đại ạ!',
+      choices: [
+        'Tại vị trí cân bằng x = 0, tốc độ cực đại nhưng gia tốc a = -ω²x = 0 (triệt tiêu).',
+        'Tại vị trí cân bằng cả vận tốc và gia tốc đều bằng 0.',
+        'Gia tốc trong dao động điều hòa luôn là hằng số.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Ta có a = -ω²x. Tại vị trí cân bằng x = 0 nên gia tốc a = 0 (lực kéo về bằng 0), còn tốc độ |v| = ωA đạt cực đại. Gia tốc chỉ cực đại về độ lớn ở hai biên (x = ±A).'
+    },
+    {
+      id: 'feyn-phys-3', subject: 'phys', subjLabel: 'Vật lí 12', grade: 12,
+      title: 'Đun nước sôi trên bếp 100 °C',
+      studentWork: 'Khi nước đã sôi ở 100 °C (áp suất chuẩn 1 atm), nếu em vặn lửa to hơn nữa thì nhiệt độ của nước trong nồi sẽ tăng lên 110 °C – 120 °C để luộc chín nhanh hơn ạ!',
+      choices: [
+        'Ở áp suất khí quyển chuẩn, nước đang sôi giữ nguyên 100 °C; nhiệt lượng thêm vào chỉ dùng để hóa hơi nhanh hơn.',
+        'Nước sôi ở 90 °C chứ không phải 100 °C.',
+        'Vặn lửa to làm giảm áp suất nên nhiệt độ nước giảm xuống.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Trong suốt quá trình sôi ở áp suất chuẩn 1 atm, nhiệt độ nước KHÔNG TĂNG vượt 100 °C. Nhiệt lượng cung cấp thêm chuyển thành ẩn nhiệt hóa hơi (Q = L·m) làm nước bay hơi nhanh hơn thôi.'
+    },
+    {
+      id: 'feyn-chem-1', subject: 'chem', subjLabel: 'Hóa học 10', grade: 10,
+      title: 'Bạc (Ag) tác dụng với dung dịch HCl',
+      studentWork: 'Vì kim loại tác dụng với axit sinh ra khí hiđro nên em viết phương trình: 2Ag + 2HCl → 2AgCl + H₂↑ ạ!',
+      choices: [
+        'Phải cân bằng thành Ag + HCl → AgCl + H₂.',
+        'Ag đứng sau H trong dãy hoạt động hóa học nên KHÔNG tác dụng với dung dịch HCl loãng.',
+        'Sản phẩm sinh ra phải là khí Cl₂ chứ không phải H₂.'
+      ],
+      correctIdx: 1,
+      teacherKey: 'Chỉ những kim loại đứng TRƯỚC Hiđro (H) trong dãy hoạt động hóa học mới đẩy được H₂ ra khỏi dung dịch HCl, H₂SO₄ loãng. Cu, Ag, Au đứng sau H nên không phản ứng.'
+    },
+    {
+      id: 'feyn-chem-2', subject: 'chem', subjLabel: 'Hóa học 11', grade: 11,
+      title: 'pH của dung dịch axit HCl 0,1 M',
+      studentWork: 'Dung dịch HCl có nồng độ 0,1 M. Vì pH càng lớn thì tính axit càng mạnh nên em đoán dung dịch này có pH = 13 ạ!',
+      choices: [
+        'Axit có pH < 7, pH càng nhỏ tính axit càng mạnh; với [H⁺] = 0,1 = 10⁻¹ M thì pH = -lg(10⁻¹) = 1.',
+        'HCl 0,1 M là dung dịch trung tính nên pH = 7.',
+        'pH của axit luôn bằng nồng độ mol nhân 10.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Công thức pH = -lg[H⁺]. Với HCl 0,1 M (axit mạnh điện li hoàn toàn), [H⁺] = 10⁻¹ M ⇒ pH = 1. Môi trường axit có pH < 7; pH = 13 là dung dịch bazơ mạnh!'
+    },
+    {
+      id: 'feyn-chem-3', subject: 'chem', subjLabel: 'Hóa học 12', grade: 12,
+      title: 'Thủy phân este trong môi trường kiềm (xà phòng hóa)',
+      studentWork: 'Phản ứng thủy phân este trong dung dịch NaOH đun nóng là phản ứng thuận nghịch, nên em viết mũi tên hai chiều ⇌ giống phản ứng este hóa ạ!',
+      choices: [
+        'Phản ứng xà phòng hóa (thủy phân este trong kiềm) là phản ứng MỘT CHIỀU (→), không thuận nghịch.',
+        'Este không phản ứng được với dung dịch NaOH.',
+        'Thủy phân este trong axit mới là phản ứng một chiều.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Phân biệt rõ: thủy phân este trong môi trường AXIT là thuận nghịch (⇌), còn thủy phân este trong môi trường KIỀM (xà phòng hóa) là phản ứng MỘT CHIỀU (→) vì muối tạo thành không phản ứng ngược lại với ancol.'
+    },
+    {
+      id: 'feyn-bio-1', subject: 'bio', subjLabel: 'Sinh học 12', grade: 12,
+      title: 'Bộ ba kết thúc có mã hóa axit amin không?',
+      studentWork: 'Trên phân tử mARN có 64 bộ ba mã di truyền, vậy trong quá trình dịch mã cả 64 bộ ba đều mã hóa cho các axit amin để nối vào chuỗi pôlipeptit ạ!',
+      choices: [
+        'Có 3 bộ ba kết thúc (UAA, UAG, UGA) KHÔNG mã hóa axit amin, nên chỉ có 61 bộ ba mã hóa axit amin.',
+        'Chỉ có 20 bộ ba mã hóa axit amin trên mARN.',
+        'Bộ ba mở đầu AUG không mã hóa axit amin nào.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Trong 64 bộ ba trên mARN, có 3 bộ ba kết thúc (5\'UAA3\', 5\'UAG3\', 5\'UGA3\') làm tín hiệu dừng dịch mã và KHÔNG mã hóa axit amin. Chỉ có 61 bộ ba mã hóa axit amin.'
+    },
+    {
+      id: 'feyn-bio-2', subject: 'bio', subjLabel: 'Sinh học 11', grade: 11,
+      title: 'Quang hợp và hô hấp ở thực vật ban ngày',
+      studentWork: 'Ban ngày cây chỉ thực hiện quang hợp để tạo O₂, còn ban đêm cây mới bắt đầu hô hấp lấy O₂ và thải CO₂ ạ!',
+      choices: [
+        'Cây hô hấp liên tục CẢ NGÀY LẪN ĐÊM để tạo ATP nuôi sống tế bào; ban ngày cường độ quang hợp mạnh hơn hô hấp nên cây thải ròng O₂.',
+        'Cây chỉ quang hợp vào ban đêm khi trời mát.',
+        'Thực vật không có quá trình hô hấp tế bào.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Hô hấp tế bào diễn ra 24/24 giờ (cả ngày và đêm) ở mọi tế bào sống của cây. Ban ngày do quang hợp mạnh hơn hô hấp nhiều lần nên lượng O₂ thải ra lớn hơn lượng O₂ tiêu thụ.'
+    },
+    {
+      id: 'feyn-tin-1', subject: 'tin', subjLabel: 'Tin học 10', grade: 10,
+      title: 'Vòng lặp range(1, 5) trong Python',
+      studentWork: 'Trong Python, khi em viết lệnh for i in range(1, 5): print(i) thì máy sẽ in ra 5 số là 1, 2, 3, 4, 5 ạ!',
+      choices: [
+        'Hàm range(1, 5) dừng trước giá trị cuối (stop - 1), nên chỉ in ra 4 số: 1, 2, 3, 4.',
+        'Hàm range(1, 5) bắt đầu từ 0 nên in ra 0, 1, 2, 3, 4.',
+        'Python không cho phép dùng range với 2 tham số.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Trong Python, range(start, stop) sinh các số nguyên từ start đến stop - 1 (KHÔNG bao gồm stop). Muốn in đến 5 phải viết range(1, 6).'
+    },
+    {
+      id: 'feyn-hist-1', subject: 'hist', subjLabel: 'Lịch sử 12', grade: 12,
+      title: 'Mốc khởi đầu Chiến tranh lạnh',
+      studentWork: 'Em nhớ Chiến tranh lạnh bắt đầu từ năm 1945 ngay khi phát xít Đức đầu hàng, còn Học thuyết Truman năm 1947 chỉ là sự kiện kết thúc ạ!',
+      choices: [
+        'Thông điệp của Tổng thống Mỹ Truman tại Quốc hội (3/1947) mới được xem là sự kiện khởi đầu Chiến tranh lạnh; kết thúc vào năm 1989–1991.',
+        'Chiến tranh lạnh bắt đầu từ năm 1917 và kết thúc năm 1945.',
+        'Chiến tranh lạnh là cuộc chiến tranh hạt nhân trực tiếp giữa Mỹ và Liên Xô.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Chiến tranh lạnh bắt đầu từ tháng 3/1947 với Học thuyết Truman (chính sách ngăn chặn chủ nghĩa cộng sản), kéo dài đến cuộc gặp Malta (12/1989) và sự tan rã của Liên Xô (1991).'
+    },
+    {
+      id: 'feyn-geo-1', subject: 'geo', subjLabel: 'Địa lí 12', grade: 12,
+      title: 'Gió mùa Đông Bắc ở miền Nam Việt Nam',
+      studentWork: 'Vào mùa đông, gió mùa Đông Bắc thổi tràn xuống làm cả miền Bắc và miền Nam (TP.HCM, Tây Nguyên) đều có mùa đông lạnh dưới 15 °C ạ!',
+      choices: [
+        'Gió mùa Đông Bắc bị chặn và suy yếu dần ở dãy Bạch Mã (16°B); từ Đà Nẵng trở vào Nam hầu như không còn mùa đông lạnh mà chịu tác động của Tín phong bán cầu Bắc.',
+        'Gió mùa Đông Bắc chỉ thổi vào mùa hạ.',
+        'Miền Nam lạnh hơn miền Bắc do gần xích đạo hơn.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Dãy Bạch Mã (khoảng vĩ tuyến 16°B) là ranh giới tự nhiên quan trọng: gió mùa Đông Bắc bị suy yếu mạnh khi vượt qua đây, nên miền Nam có khí hậu cận xích đạo nóng quanh năm (2 mùa mưa – khô).'
+    }
+  ];
+
+  function feynKey() { return `hoctapmienphi_feynman_v1_${getAcctId()}`; }
+  function loadFeyn() {
+    try {
+      const raw = localStorage.getItem(feynKey());
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return { solvedIds: [], xp: 0 };
+  }
+  function saveFeyn(d) {
+    try { localStorage.setItem(feynKey(), JSON.stringify(d)); } catch (_) {}
+  }
+
+  let feynFilter = 'all';
+  let feynIdx = 0;
+  let feynPicked = null;
+  let feynNote = '';
+  let feynGraded = false;
+
+  function getFilteredFeyn() {
+    return feynFilter === 'all' ? FEYNMAN_CASES : FEYNMAN_CASES.filter((c) => c.subject === feynFilter);
+  }
+
+  function getTeacherRank(xp) {
+    if (xp >= 200) return '🏆 Giáo sư Mầm Xanh';
+    if (xp >= 100) return '⭐ Giáo viên Chủ nhiệm';
+    if (xp >= 40) return '📘 Trợ giảng Tin cậy';
+    return '🎓 Thầy giáo Tập sự';
+  }
+
+  function renderFeynman() {
+    const ov = document.getElementById('unique-feature-overlay');
+    if (!ov) return;
+    ov.classList.remove('hidden');
+    const prog = loadFeyn();
+    const list = getFilteredFeyn();
+    if (feynIdx >= list.length) feynIdx = 0;
+    const item = list[feynIdx] || FEYNMAN_CASES[0];
+    const alreadySolved = prog.solvedIds.includes(item.id);
+
+    const subjTabs = [
+      ['all', 'Tất cả (14)'], ['math', 'Toán'], ['phys', 'Vật lí'], ['chem', 'Hóa'],
+      ['bio', 'Sinh'], ['tin', 'Tin'], ['hist', 'Sử'], ['geo', 'Địa']
+    ];
+
+    ov.innerHTML = `
+      <div class="unique-shell">
+        <div class="row-between mb-3" style="gap:8px;flex-wrap:wrap;">
+          <div>
+            <div class="row-wrap" style="gap:6px;">
+              <span class="badge badge-teal">${getTeacherRank(prog.xp)}</span>
+              <span class="badge badge-amber font-mono-num">Đã bắt ${prog.solvedIds.length}/${FEYNMAN_CASES.length} lỗi • ${prog.xp} XP</span>
+            </div>
+            <h2 class="font-editorial" style="margin:4px 0 0;font-size:21px;">🎓 Đổi vai làm Thầy — Bắt lỗi Học trò AI</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="FeynmanModule.close()">✕ Đóng</button>
+        </div>
+
+        <div class="row-wrap mb-3" style="gap:6px;">
+          ${subjTabs.map(([k, lbl]) => `
+            <button type="button" class="btn ${feynFilter === k ? 'btn-primary' : 'btn-outline'} btn-xs" onclick="FeynmanModule.setFilter('${k}')">${lbl}</button>
+          `).join('')}
+        </div>
+
+        <article class="ed-card mb-3">
+          <div class="row-between mb-2" style="gap:6px;flex-wrap:wrap;">
+            <span class="badge badge-indigo">${item.subjLabel} • Tình huống ${feynIdx + 1}/${list.length}</span>
+            ${alreadySolved ? '<span class="badge badge-success">✅ Đã từng sửa lỗi này</span>' : '<span class="badge badge-amber">+20 Xu khi bắt đúng lỗi</span>'}
+          </div>
+          <h3 class="font-editorial" style="margin:4px 0 10px;font-size:17px;">${global.UI.escapeHTML(item.title)}</h3>
+
+          <div style="padding:14px;border-radius:12px;background:var(--surface-alt);border-left:4px solid var(--amber);margin-bottom:14px;">
+            <div style="font-weight:700;font-size:13px;margin-bottom:4px;">🧑‍🎓 Học trò Mầm Xanh phát biểu:</div>
+            <div style="font-size:0.96rem;line-height:1.55;">“${global.UI.escapeHTML(item.studentWork)}”</div>
+          </div>
+
+          <div style="font-weight:700;font-size:13.5px;margin-bottom:8px;">👨‍🏫 Vai trò của bạn (Thầy/Cô): Chỉ ra lỗi sai cốt lõi</div>
+          <div class="stack-sm">
+            ${item.choices.map((ch, ci) => {
+              const picked = feynPicked === ci;
+              let borderCol = picked ? 'var(--primary)' : 'var(--border)';
+              let bgCol = picked ? 'var(--primary-soft)' : 'var(--surface)';
+              if (feynGraded) {
+                if (ci === item.correctIdx) { borderCol = 'var(--success)'; bgCol = 'var(--success-soft)'; }
+                else if (picked) { borderCol = 'var(--danger)'; bgCol = 'var(--danger-soft)'; }
+              }
+              return `
+                <button type="button" ${feynGraded ? 'disabled' : ''} onclick="FeynmanModule.pick(${ci})"
+                  style="width:100%;min-height:48px;text-align:left;padding:11px 13px;border-radius:12px;border:1.5px solid ${borderCol};background:${bgCol};color:var(--text);cursor:${feynGraded ? 'default' : 'pointer'};font-size:0.92rem;line-height:1.45;">
+                  <strong>${String.fromCharCode(65 + ci)}.</strong> ${global.UI.escapeHTML(ch)}
+                </button>`;
+            }).join('')}
+          </div>
+
+          ${!feynGraded ? `
+            <div class="mt-3">
+              <label for="feyn-note-input" class="muted" style="font-size:12.5px;display:block;margin-bottom:4px;">Lời dặn thêm của Thầy/Cô cho học trò (không bắt buộc):</label>
+              <input id="feyn-note-input" type="text" class="input" placeholder="VD: Nhớ đặt điều kiện trước khi gộp logarit nhé!" value="${global.UI.escapeHTML(feynNote)}" oninput="FeynmanModule.setNote(this.value)" />
+            </div>
+            <div class="row-between mt-3" style="gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="FeynmanModule.prev()">← Tình huống trước</button>
+              <button type="button" class="btn btn-primary" ${feynPicked === null ? 'disabled' : ''} onclick="FeynmanModule.grade()">✅ Chấm bài cho Học trò</button>
+            </div>
+          ` : `
+            <div class="mt-3" style="padding:13px;border-radius:12px;background:${feynPicked === item.correctIdx ? 'var(--success-soft)' : 'var(--amber-soft)'};border:1px solid ${feynPicked === item.correctIdx ? 'var(--success)' : 'var(--amber)'};">
+              <strong>${feynPicked === item.correctIdx ? '🎉 Chuẩn không cần chỉnh! Học trò Mầm Xanh đã hiểu ra rồi!' : '📝 Gần đúng rồi! Đây là chỗ Học trò Mầm Xanh bị bẫy:'}</strong>
+              <div class="mt-2" style="font-size:0.92rem;line-height:1.5;">${global.UI.escapeHTML(item.teacherKey)}</div>
+              ${feynNote.trim() ? `<div class="mt-2 muted" style="font-size:12.5px;">💬 Lời dặn của bạn: “${global.UI.escapeHTML(feynNote.trim())}”</div>` : ''}
+            </div>
+            <div class="row-between mt-3" style="gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="FeynmanModule.prev()">← Trước</button>
+              <button type="button" class="btn btn-primary" onclick="FeynmanModule.next()">Tình huống tiếp theo →</button>
+            </div>
+          `}
+        </article>
+      </div>
+    `;
+  }
+
+  global.FeynmanModule = {
+    cases: FEYNMAN_CASES,
+    loadProgress: loadFeyn,
+    open: () => { feynPicked = null; feynNote = ''; feynGraded = false; renderFeynman(); },
+    close: closeUniqueOverlay,
+    setFilter: (f) => { feynFilter = f; feynIdx = 0; feynPicked = null; feynNote = ''; feynGraded = false; renderFeynman(); },
+    pick: (ci) => { feynPicked = ci; renderFeynman(); },
+    setNote: (v) => { feynNote = v; },
+    grade: () => {
+      const list = getFilteredFeyn();
+      const item = list[feynIdx] || FEYNMAN_CASES[0];
+      if (feynPicked === null || !item) return;
+      feynGraded = true;
+      const isRight = feynPicked === item.correctIdx;
+      const prog = loadFeyn();
+      if (isRight && !prog.solvedIds.includes(item.id)) {
+        prog.solvedIds.push(item.id);
+        prog.xp += 20;
+        saveFeyn(prog);
+        const s = global.AppState.get();
+        s.coins += 20;
+        global.AppState.logActivity(`Đổi vai làm Thầy: bắt lỗi "${item.title}" (+20 Xu)`);
+        global.AppState.save();
+        global.UI.showToast('🎓 Bắt lỗi chuẩn xác! +20 Xu & +20 Teacher XP', 'reward');
+      }
+      renderFeynman();
+      return isRight;
+    },
+    next: () => {
+      const list = getFilteredFeyn();
+      feynIdx = (feynIdx + 1) % list.length;
+      feynPicked = null; feynNote = ''; feynGraded = false;
+      renderFeynman();
+    },
+    prev: () => {
+      const list = getFilteredFeyn();
+      feynIdx = (feynIdx - 1 + list.length) % list.length;
+      feynPicked = null; feynNote = ''; feynGraded = false;
+      renderFeynman();
+    }
+  };
+
+  // --------------------------------------------------------------------------
+  // 2. DOMINO MODULE — X-QUANG MẤT GỐC (CHUỖI DOMINO 10 -> 11 -> 12)
+  // --------------------------------------------------------------------------
+  const DOMINO_CHAINS = [
+    {
+      id: 'dom-math-hamso', subject: 'math', subjLabel: 'Toán học',
+      title: 'Khảo sát hàm số & Cực trị (Lớp 12)',
+      symptom: 'Hay lập sai bảng biến thiên hoặc nhầm khoảng đồng biến – nghịch biến.',
+      links: [
+        {
+          id: 'd-m1-10', grade: 10, topic: 'Dấu của tam thức bậc hai',
+          takeaway: 'f(x) = ax² + bx + c có 2 nghiệm x₁ < x₂: "Trong trái, ngoài cùng" với dấu của hệ số a.',
+          q: 'Tam thức f(x) = x² - 4 mang dấu âm trên khoảng nào?',
+          opts: ['(-2; 2)', '(-∞; -2) ∪ (2; +∞)', '(0; 4)'], ans: 0
+        },
+        {
+          id: 'd-m1-11', grade: 11, topic: 'Quy tắc tính đạo hàm',
+          takeaway: '(xⁿ)\' = n·xⁿ⁻¹; hằng số đạo hàm bằng 0; (u·v)\' = u\'v + uv\'.',
+          q: 'Đạo hàm của hàm số y = x³ - 3x + 5 là:',
+          opts: ['3x² - 3', '3x² - 3 + 5', 'x² - 3'], ans: 0
+        },
+        {
+          id: 'd-m1-12', grade: 12, topic: 'Đơn điệu & Cực trị bằng y\'',
+          takeaway: 'y\' > 0 ⇒ đồng biến; y\' < 0 ⇒ nghịch biến; y\' đổi dấu qua x₀ ⇒ x₀ là cực trị.',
+          q: 'Với y\' = 3(x² - 1), hàm số nghịch biến trên khoảng nào?',
+          opts: ['(-1; 1)', '(1; +∞)', '(-∞; -1)'], ans: 0
+        }
+      ]
+    },
+    {
+      id: 'dom-math-tichphan', subject: 'math', subjLabel: 'Toán học',
+      title: 'Nguyên hàm & Tích phân (Lớp 12)',
+      symptom: 'Thuộc bảng nguyên hàm nhưng cứ gặp căn thức hay phân thức lại bí.',
+      links: [
+        {
+          id: 'd-m2-10', grade: 10, topic: 'Biến đổi lũy thừa & căn thức',
+          takeaway: '√x = x^(1/2); 1/xⁿ = x⁻ⁿ. Đưa về lũy thừa giúp tính cực nhanh.',
+          q: 'Biểu thức 1/x² viết dưới dạng lũy thừa là:',
+          opts: ['x⁻²', 'x^(1/2)', '-2x'], ans: 0
+        },
+        {
+          id: 'd-m2-11', grade: 11, topic: 'Vi phân & Đạo hàm hàm hợp',
+          takeaway: 'd(ax + b) = a·dx; hiểu đạo hàm ngược là chìa khóa của nguyên hàm.',
+          q: 'Hàm nào có đạo hàm bằng e^(2x)?',
+          opts: ['(1/2)e^(2x)', '2e^(2x)', 'e^(2x)'], ans: 0
+        },
+        {
+          id: 'd-m2-12', grade: 12, topic: 'Công thức Newton–Leibniz',
+          takeaway: '∫[a→b] f(x)dx = F(b) - F(a), với F\'(x) = f(x).',
+          q: 'Giá trị tích phân ∫[0→2] 2x dx bằng:',
+          opts: ['4', '2', '8'], ans: 0
+        }
+      ]
+    },
+    {
+      id: 'dom-math-xacsuat', subject: 'math', subjLabel: 'Toán học',
+      title: 'Xác suất có điều kiện (Lớp 12)',
+      symptom: 'Hay nhầm giữa P(A|B) và P(A∩B), không biết đếm không gian mẫu.',
+      links: [
+        {
+          id: 'd-m3-10', grade: 10, topic: 'Quy tắc cộng, nhân & Tổ hợp C(n,k)',
+          takeaway: 'Chọn k phần tử KHÔNG kể thứ tự từ n phần tử: dùng tổ hợp C(n, k).',
+          q: 'Số cách chọn 2 học sinh từ nhóm 5 học sinh là:',
+          opts: ['10', '20', '25'], ans: 0
+        },
+        {
+          id: 'd-m3-11', grade: 11, topic: 'Biến cố giao & Biến cố độc lập',
+          takeaway: 'Nếu A, B độc lập thì P(A∩B) = P(A)·P(B).',
+          q: 'Tung 2 đồng xu cân đối, xác suất cả hai đều ra mặt ngửa là:',
+          opts: ['1/4', '1/2', '3/4'], ans: 0
+        },
+        {
+          id: 'd-m3-12', grade: 12, topic: 'Công thức xác suất có điều kiện',
+          takeaway: 'P(A|B) = P(A∩B) / P(B) với P(B) > 0.',
+          q: 'Cho P(B) = 0,5 và P(A∩B) = 0,2. Giá trị P(A|B) bằng:',
+          opts: ['0,4', '0,1', '0,7'], ans: 0
+        }
+      ]
+    },
+    {
+      id: 'dom-phys-daodong', subject: 'phys', subjLabel: 'Vật lí',
+      title: 'Dao động điều hòa & Sóng cơ (Lớp 11–12)',
+      symptom: 'Lúng túng đổi đơn vị rad/s, chu kì T và dấu của vận tốc/gia tốc.',
+      links: [
+        {
+          id: 'd-p1-10', grade: 10, topic: 'Chuyển động tròn đều (ω, T, f)',
+          takeaway: 'ω = 2π/T = 2πf. Tốc độ góc liên hệ chặt với chu kì và tần số.',
+          q: 'Vật quay với tần số f = 2 Hz thì chu kì T bằng:',
+          opts: ['0,5 s', '2 s', '4π s'], ans: 0
+        },
+        {
+          id: 'd-p1-11', grade: 11, topic: 'Phương trình x, v, a trong dao động',
+          takeaway: 'x = A·cos(ωt + φ); v sớm pha π/2 so với x; a = -ω²x ngược pha với x.',
+          q: 'Trong dao động điều hòa, đại lượng nào luôn ngược pha với li độ x?',
+          opts: ['Gia tốc a', 'Vận tốc v', 'Chu kì T'], ans: 0
+        },
+        {
+          id: 'd-p1-12', grade: 12, topic: 'Năng lượng & Bước sóng λ',
+          takeaway: 'Cơ năng W = ½mω²A² bảo toàn; bước sóng λ = v·T = v/f.',
+          q: 'Sóng có tốc độ v = 2 m/s, tần số f = 4 Hz thì bước sóng λ bằng:',
+          opts: ['0,5 m', '8 m', '2 m'], ans: 0
+        }
+      ]
+    },
+    {
+      id: 'dom-phys-dientu', subject: 'phys', subjLabel: 'Vật lí',
+      title: 'Điện trường – Mạch điện – Cảm ứng điện từ (Lớp 11–12)',
+      symptom: 'Lắp sai công thức định luật Ôm toàn mạch và chiều dòng điện cảm ứng.',
+      links: [
+        {
+          id: 'd-p2-10', grade: 10, topic: 'Công, Công suất & Bảo toàn năng lượng',
+          takeaway: 'Công suất P = A/t; điện năng tiêu thụ tỉ lệ với công suất và thời gian.',
+          q: 'Bóng đèn 60 W sáng trong 10 giây tiêu thụ năng lượng:',
+          opts: ['600 J', '6 J', '70 J'], ans: 0
+        },
+        {
+          id: 'd-p2-11', grade: 11, topic: 'Định luật Ôm toàn mạch',
+          takeaway: 'I = E / (R_N + r); hiệu điện thế mạch ngoài U = E - I·r.',
+          q: 'Nguồn E = 12 V, r = 1 Ω nối mạch ngoài R = 5 Ω thì cường độ dòng điện I bằng:',
+          opts: ['2 A', '2,4 A', '12 A'], ans: 0
+        },
+        {
+          id: 'd-p2-12', grade: 12, topic: 'Từ thông & Suất điện động cảm ứng',
+          takeaway: 'Φ = B·S·cosα; suất điện động cảm ứng xuất hiện khi từ thông BIẾN THIÊN.',
+          q: 'Khi từ thông qua khung dây kín không đổi theo thời gian thì dòng điện cảm ứng:',
+          opts: ['Bằng 0', 'Đạt cực đại', 'Đổi chiều liên tục'], ans: 0
+        }
+      ]
+    },
+    {
+      id: 'dom-chem-huuco', subject: 'chem', subjLabel: 'Hóa học',
+      title: 'Este – Lipit & Chuỗi phản ứng hữu cơ (Lớp 12)',
+      symptom: 'Không viết được công thức este hoặc nhầm sản phẩm xà phòng hóa.',
+      links: [
+        {
+          id: 'd-c1-10', grade: 10, topic: 'Liên kết cộng hóa trị & Độ âm điện',
+          takeaway: 'C luôn có hóa trị IV, O hóa trị II, H hóa trị I; nhóm -OH phân cực tạo liên kết hiđro.',
+          q: 'Nguyên tử Cacbon trong hợp chất hữu cơ luôn có hóa trị mấy?',
+          opts: ['IV', 'II', 'III'], ans: 0
+        },
+        {
+          id: 'd-c1-11', grade: 11, topic: 'Ancol & Axit cacboxylic',
+          takeaway: 'Axit R-COOH + Ancol R\'-OH ⇌ Este R-COO-R\' + H₂O (H₂SO₄ đặc, t°).',
+          q: 'Phản ứng giữa CH₃COOH và C₂H₅OH tạo thành este nào?',
+          opts: ['CH₃COOC₂H₅', 'C₂H₅COOCH₃', 'HCOOC₂H₅'], ans: 0
+        },
+        {
+          id: 'd-c1-12', grade: 12, topic: 'Xà phòng hóa Este (1 chiều)',
+          takeaway: 'R-COO-R\' + NaOH → R-COONa + R\'-OH (phản ứng 1 chiều).',
+          q: 'Đun CH₃COOCH₃ với NaOH dư thu được muối nào?',
+          opts: ['CH₃COONa', 'HCOONa', 'CH₃ONa'], ans: 0
+        }
+      ]
+    },
+    {
+      id: 'dom-chem-dienhoa', subject: 'chem', subjLabel: 'Hóa học',
+      title: 'Pin điện hóa & Điện phân (Lớp 12)',
+      symptom: 'Nhầm cực dương/âm, nhầm chất bị oxi hóa và chất bị khử.',
+      links: [
+        {
+          id: 'd-c2-10', grade: 10, topic: 'Phản ứng Oxi hóa – Khử',
+          takeaway: '"Khử cho – O nhận": Chất khử nhường electron (số oxi hóa tăng), chất oxi hóa nhận e.',
+          q: 'Trong phản ứng Zn + Cu²⁺ → Zn²⁺ + Cu, chất đóng vai trò chất khử là:',
+          opts: ['Zn', 'Cu²⁺', 'Cu'], ans: 0
+        },
+        {
+          id: 'd-c2-11', grade: 11, topic: 'Cân bằng hóa học & Sự điện li',
+          takeaway: 'Axit mạnh, bazơ mạnh, hầu hết muối tan điện li hoàn toàn thành ion trong nước.',
+          q: 'Dung dịch CuSO₄ phân li hoàn toàn tạo ra các ion nào?',
+          opts: ['Cu²⁺ và SO₄²⁻', 'Cu⁺ và SO₄⁻', 'Cu²⁺ và S²⁻'], ans: 0
+        },
+        {
+          id: 'd-c2-12', grade: 12, topic: 'Thế điện cực chuẩn & Pin Galvani',
+          takeaway: 'Kim loại có E° nhỏ hơn làm Anode (cực âm, bị oxi hóa); E°pin = E°(cathode) - E°(anode).',
+          q: 'Pin Zn–Cu có E°(Zn²⁺/Zn) = -0,76 V và E°(Cu²⁺/Cu) = +0,34 V. Sức điện động chuẩn E°pin là:',
+          opts: ['1,10 V', '0,42 V', '-1,10 V'], ans: 0
+        }
+      ]
+    },
+    {
+      id: 'dom-bio-ditruyen', subject: 'bio', subjLabel: 'Sinh học',
+      title: 'Cơ chế Di truyền & Quy luật Menđen (Lớp 12)',
+      symptom: 'Nhầm nguyên tắc bổ sung giữa ADN và mARN, hoặc viết sai giao tử.',
+      links: [
+        {
+          id: 'd-b1-10', grade: 10, topic: 'Cấu trúc ADN & Giảm phân',
+          takeaway: 'ADN mạch kép liên kết theo NTBS: A–T, G–X. Giảm phân tạo giao tử đơn bội (n).',
+          q: 'Trong phân tử ADN mạch kép, nuclêôtit loại A liên kết bổ sung với loại nào?',
+          opts: ['T (Timin)', 'U (Uraxin)', 'G (Guanin)'], ans: 0
+        },
+        {
+          id: 'd-b1-11', grade: 11, topic: 'Trao đổi chất & Biểu hiện gen',
+          takeaway: 'Thông tin di truyền trên ADN được phiên mã sang mARN rồi dịch mã thành prôtêin.',
+          q: 'Trong quá trình phiên mã tổng hợp mARN, nuclêôtit loại A trên mạch gốc ADN bắt cặp với:',
+          opts: ['U (Uraxin)', 'T (Timin)', 'X (Xitôzin)'], ans: 0
+        },
+        {
+          id: 'd-b1-12', grade: 12, topic: 'Quy luật phân li Menđen',
+          takeaway: 'Phép lai Aa × Aa cho tỉ lệ kiểu gen 1 AA : 2 Aa : 1 aa (kiểu hình 3 trội : 1 lặn).',
+          q: 'Phép lai P: Aa × Aa (trội hoàn toàn) cho tỉ lệ kiểu hình ở F₁ là:',
+          opts: ['3 trội : 1 lặn', '1 trội : 1 lặn', '100% trội'], ans: 0
+        }
+      ]
+    }
+  ];
+
+  function domKey() { return `hoctapmienphi_domino_v1_${getAcctId()}`; }
+  function loadDom() {
+    try {
+      const raw = localStorage.getItem(domKey());
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return {}; // { linkId: 'ok' | 'gap' }
+  }
+  function saveDom(d) {
+    try { localStorage.setItem(domKey(), JSON.stringify(d)); } catch (_) {}
+  }
+
+  let domChainIdx = 0;
+
+  function renderDomino() {
+    const ov = document.getElementById('unique-feature-overlay');
+    if (!ov) return;
+    ov.classList.remove('hidden');
+    const diag = loadDom();
+    const chain = DOMINO_CHAINS[domChainIdx] || DOMINO_CHAINS[0];
+    const okCount = chain.links.filter((l) => diag[l.id] === 'ok').length;
+    const gapLink = chain.links.find((l) => diag[l.id] === 'gap');
+
+    ov.innerHTML = `
+      <div class="unique-shell">
+        <div class="row-between mb-3" style="gap:8px;flex-wrap:wrap;">
+          <div>
+            <span class="badge badge-teal">🦴 Chẩn đoán lỗ hổng kiến thức 3 lớp</span>
+            <h2 class="font-editorial" style="margin:4px 0 0;font-size:21px;">X-Quang Mất Gốc — Chuỗi Domino 10 → 11 → 12</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="DominoModule.close()">✕ Đóng</button>
+        </div>
+
+        <div class="ed-card mb-3">
+          <label for="dom-chain-select" style="font-weight:700;font-size:13px;display:block;margin-bottom:6px;">Chọn chuyên đề bạn đang thấy khó / hay mất điểm:</label>
+          <select id="dom-chain-select" class="input" onchange="DominoModule.selectChain(Number(this.value))">
+            ${DOMINO_CHAINS.map((c, idx) => `<option value="${idx}" ${idx === domChainIdx ? 'selected' : ''}>[${c.subjLabel}] ${global.UI.escapeHTML(c.title)}</option>`).join('')}
+          </select>
+          <div class="mt-2 muted" style="font-size:13px;">🩺 Triệu chứng thường gặp: ${global.UI.escapeHTML(chain.symptom)}</div>
+          <div class="row-wrap mt-2" style="gap:6px;">
+            <span class="badge ${okCount === 3 ? 'badge-success' : 'badge-amber'}">Đã vững ${okCount}/3 mắt xích</span>
+            ${gapLink ? `<span class="badge badge-danger">⚠️ Phát hiện hổng gốc từ Lớp ${gapLink.grade}: ${global.UI.escapeHTML(gapLink.topic)}</span>` : ''}
+          </div>
+        </div>
+
+        <div>
+          ${chain.links.map((lk, li) => {
+            const st = diag[lk.id] || '';
+            return `
+              <div class="domino-node ${st === 'ok' ? 'status-ok' : (st === 'gap' ? 'status-gap' : '')}">
+                <div class="row-between mb-1" style="gap:6px;flex-wrap:wrap;">
+                  <span class="badge ${lk.grade === 10 ? 'badge-slate' : (lk.grade === 11 ? 'badge-indigo' : 'badge-teal')}">Mắt xích ${li + 1} • Lớp ${lk.grade}</span>
+                  ${st === 'ok' ? '<span class="badge badge-success">✅ Vững nền</span>' : (st === 'gap' ? '<span class="badge badge-danger">⚠️ Hổng chỗ này</span>' : '<span class="badge badge-slate">Chưa kiểm tra</span>')}
+                </div>
+                <strong style="font-size:15.5px;display:block;margin:4px 0;">${global.UI.escapeHTML(lk.topic)}</strong>
+                <div style="font-size:13px;padding:9px 11px;border-radius:10px;background:var(--surface-alt);margin:6px 0 10px;">
+                  💡 <strong>Cốt lõi 1 phút:</strong> ${global.UI.escapeHTML(lk.takeaway)}
+                </div>
+                <div style="font-size:13.5px;font-weight:600;margin-bottom:6px;">Kiểm tra nhanh: ${global.UI.escapeHTML(lk.q)}</div>
+                <div class="row-wrap" style="gap:6px;">
+                  ${lk.opts.map((opt, oi) => `
+                    <button type="button" class="btn btn-outline btn-sm" style="min-height:40px;" onclick="DominoModule.check('${lk.id}', ${oi}, ${lk.ans})">${global.UI.escapeHTML(opt)}</button>
+                  `).join('')}
+                </div>
+              </div>
+              ${li < chain.links.length - 1 ? '<div class="domino-arrow">↓ dẫn lên</div>' : ''}
+            `;
+          }).join('')}
+        </div>
+
+        <div class="ed-card mt-3 row-between" style="gap:8px;flex-wrap:wrap;">
+          <span style="font-size:13px;">Đã soi xong mắt xích bị hổng? Vá gốc ngay:</span>
+          <div class="row-wrap" style="gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="DominoModule.jumpSGK('${chain.subject}')">📚 Mở SGK ${chain.subjLabel}</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="DominoModule.jumpQuiz('${chain.subject}')">📝 Luyện đề ${chain.subjLabel}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  global.DominoModule = {
+    chains: DOMINO_CHAINS,
+    loadState: loadDom,
+    open: (idx = 0) => { domChainIdx = idx; renderDomino(); },
+    close: closeUniqueOverlay,
+    selectChain: (idx) => { domChainIdx = idx; renderDomino(); },
+    check: (linkId, picked, ans) => {
+      const diag = loadDom();
+      const ok = Number(picked) === Number(ans);
+      diag[linkId] = ok ? 'ok' : 'gap';
+      saveDom(diag);
+      global.UI.showToast(ok ? '✅ Mắt xích này vững rồi!' : '⚠️ Phát hiện hổng ở mắt xích này — đọc lại phần Cốt lõi 1 phút nhé!', ok ? 'success' : 'info');
+      renderDomino();
+      return ok;
+    },
+    jumpSGK: (subj) => {
+      closeUniqueOverlay();
+      global.AppRouter.navigate('textbook');
+      if (global.TextbookModule && typeof global.TextbookModule.selectSubject === 'function') {
+        global.TextbookModule.selectSubject(subj);
+      }
+    },
+    jumpQuiz: (subj) => {
+      closeUniqueOverlay();
+      if (global.QuizModule && typeof global.QuizModule.openSubject === 'function') {
+        global.QuizModule.openSubject(subj);
+      } else {
+        global.AppRouter.navigate('quiz');
+      }
+    }
+  };
+
+  // --------------------------------------------------------------------------
+  // 3. CRAM MODULE — KÉN CẤP CỨU 10 PHÚT TRƯỚC GIỜ KIỂM TRA
+  // --------------------------------------------------------------------------
+  let cramSubject = 'math';
+  let cramMinutes = 10;
+  let cramActive = false;
+  let cramStage = 1; // 1: Công thức/Ý chính, 2: Bẫy hay sai, 3: Bắn nhanh 5 câu
+  let cramRemainSec = 600;
+  let cramTimer = null;
+  let cramData = { formulas: [], mistakes: [], drills: [] };
+  let cramDrillAnswers = {};
+  let cramFinished = false;
+
+  function stopCramTimer() {
+    if (cramTimer) { clearInterval(cramTimer); cramTimer = null; }
+  }
+
+  function buildCramPack(subject) {
+    const books = (global.EMBEDDED_TEXTBOOKS && Array.isArray(global.EMBEDDED_TEXTBOOKS.books))
+      ? global.EMBEDDED_TEXTBOOKS.books.filter((b) => b.subject === subject)
+      : [];
+    const formulas = [];
+    const mistakes = [];
+
+    books.forEach((b) => {
+      (b.chapters || []).forEach((ch) => {
+        (ch.lessons || []).forEach((ls) => {
+          if (formulas.length < 8) {
+            const pts = (ls.formulas && ls.formulas.length ? ls.formulas : (ls.keyPoints || []));
+            if (pts.length) {
+              formulas.push({
+                grade: b.grade,
+                title: ls.title,
+                items: pts.slice(0, 2)
+              });
+            } else if (ls.summary) {
+              formulas.push({ grade: b.grade, title: ls.title, items: [ls.summary] });
+            }
+          }
+          const rawTrap = Array.isArray(ls.commonMistakes) ? ls.commonMistakes[0] : (typeof ls.commonMistakes === 'string' ? ls.commonMistakes.trim() : '');
+          if (mistakes.length < 6 && rawTrap) {
+            mistakes.push({
+              grade: b.grade,
+              title: ls.title,
+              trap: rawTrap
+            });
+          }
+        });
+      });
+    });
+
+    // Pull rapid-fire drill: prioritize WrongBook items of this subject, then EMBEDDED_QUESTIONS (mcq)
+    const drills = [];
+    const usedIds = new Set();
+    if (global.WrongBook && typeof global.WrongBook.load === 'function') {
+      const wb = global.WrongBook.load() || [];
+      wb.filter((e) => e && e.question && e.question.type === 'mcq' && e.subject === subject).slice(0, 3).forEach((e) => {
+        drills.push({ ...e.question, _fromWrongBook: true });
+        usedIds.add(e.question.id);
+      });
+    }
+    const qPool = (global.EMBEDDED_QUESTIONS && Array.isArray(global.EMBEDDED_QUESTIONS.questions))
+      ? global.EMBEDDED_QUESTIONS.questions.filter((q) => q.subject === subject && q.type === 'mcq' && !usedIds.has(q.id))
+      : [];
+    for (const q of qPool) {
+      if (drills.length >= 5) break;
+      drills.push(q);
+    }
+
+    return { formulas, mistakes, drills };
+  }
+
+  function fmtCramClock(sec) {
+    const m = Math.floor(Math.max(0, sec) / 60);
+    const s = Math.max(0, sec) % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function renderCram() {
+    const ov = document.getElementById('unique-feature-overlay');
+    if (!ov) return;
+    ov.classList.remove('hidden');
+
+    const subjects = [
+      ['math', 'Toán'], ['phys', 'Vật lí'], ['chem', 'Hóa học'], ['bio', 'Sinh học'],
+      ['eng', 'Tiếng Anh'], ['lit', 'Ngữ văn'], ['hist', 'Lịch sử'], ['geo', 'Địa lí'], ['tin', 'Tin học']
+    ];
+
+    if (!cramActive) {
+      ov.innerHTML = `
+        <div class="unique-shell">
+          <div class="row-between mb-3" style="gap:8px;flex-wrap:wrap;">
+            <div>
+              <span class="badge badge-amber">⚡ Ôn gấp siêu tập trung</span>
+              <h2 class="font-editorial" style="margin:4px 0 0;font-size:21px;">Kén Cấp Cứu Trước Giờ Kiểm Tra</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="CramModule.close()">✕ Đóng</button>
+          </div>
+
+          <section class="ed-card">
+            <p class="muted" style="margin-top:0;font-size:13.5px;">
+              Hệ thống tự rút gọn dữ liệu thật từ <strong>SGK GDPT 2018</strong> và <strong>Sổ lỗi sai</strong> của bạn thành 3 chặng gọn nhất để kịp vào phòng kiểm tra.
+            </p>
+
+            <div class="mb-3">
+              <div style="font-weight:700;font-size:13px;margin-bottom:6px;">1. Chọn môn sắp kiểm tra:</div>
+              <div class="row-wrap" style="gap:6px;">
+                ${subjects.map(([k, lbl]) => `
+                  <button type="button" class="btn ${cramSubject === k ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="CramModule.setSubject('${k}')">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <div style="font-weight:700;font-size:13px;margin-bottom:6px;">2. Thời gian bạn còn:</div>
+              <div class="row-wrap" style="gap:8px;">
+                ${[5, 10, 15].map((m) => `
+                  <button type="button" class="btn ${cramMinutes === m ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="CramModule.setMinutes(${m})">⏱️ ${m} phút</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary w-full" style="min-height:48px;font-size:15px;" onclick="CramModule.start()">🚀 Kích hoạt Kén Cấp Cứu (${cramMinutes} phút)</button>
+          </section>
+        </div>
+      `;
+      return;
+    }
+
+    const subjObj = subjects.find((x) => x[0] === cramSubject) || ['math', 'Toán'];
+    const answeredDrill = Object.keys(cramDrillAnswers).length;
+    const rightDrill = cramData.drills.filter((q) => {
+      const rightIdx = (q.answerIndex !== undefined && q.answerIndex !== null) ? Number(q.answerIndex) : Number(q.answer);
+      return cramDrillAnswers[q.id] === rightIdx;
+    }).length;
+
+    ov.innerHTML = `
+      <div class="unique-shell">
+        <div class="row-between mb-2" style="gap:8px;flex-wrap:wrap;">
+          <div class="row-wrap" style="gap:6px;">
+            <span class="badge badge-teal">⚡ Kén Cấp Cứu: ${subjObj[1]}</span>
+            <span id="cram-clock-badge" class="badge badge-amber font-mono-num" style="font-size:14px;">⏱️ ${fmtCramClock(cramRemainSec)}</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="CramModule.close()">Thoát Kén</button>
+        </div>
+
+        <div class="row-wrap mb-3" style="gap:6px;">
+          <button type="button" class="btn ${cramStage === 1 ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="CramModule.setStage(1)">1. Công thức (${cramData.formulas.length})</button>
+          <button type="button" class="btn ${cramStage === 2 ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="CramModule.setStage(2)">2. Bẫy hay sai (${cramData.mistakes.length})</button>
+          <button type="button" class="btn ${cramStage === 3 ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="CramModule.setStage(3)">3. Bắn nhanh (${answeredDrill}/${cramData.drills.length})</button>
+        </div>
+
+        ${cramStage === 1 ? `
+          <section class="ed-card">
+            <h3 class="font-editorial" style="margin:0 0 10px;font-size:17px;">📌 Chặng 1: Công thức &amp; Ý cốt lõi (đọc lướt 3 phút)</h3>
+            <div class="stack-sm">
+              ${cramData.formulas.length ? cramData.formulas.map((f) => `
+                <div style="padding:11px 12px;border-radius:11px;background:var(--surface-alt);border:1px solid var(--border);">
+                  <div style="font-weight:700;font-size:13.5px;">Lớp ${f.grade} • ${global.UI.escapeHTML(f.title)}</div>
+                  <ul style="margin:6px 0 0 18px;padding:0;font-size:13px;line-height:1.5;">
+                    ${f.items.map((it) => `<li>${global.UI.escapeHTML(it)}</li>`).join('')}
+                  </ul>
+                </div>`).join('') : '<p class="muted">Đang cập nhật tóm tắt công thức cho môn này.</p>'}
+            </div>
+            <div class="mt-3" style="text-align:right;">
+              <button type="button" class="btn btn-primary" onclick="CramModule.setStage(2)">Sang Chặng 2: Bẫy hay sai →</button>
+            </div>
+          </section>
+        ` : ''}
+
+        ${cramStage === 2 ? `
+          <section class="ed-card">
+            <h3 class="font-editorial" style="margin:0 0 10px;font-size:17px;">⚠️ Chặng 2: Top Bẫy hay mất điểm nhất</h3>
+            <div class="stack-sm">
+              ${cramData.mistakes.length ? cramData.mistakes.map((m, mi) => `
+                <div style="padding:11px 12px;border-radius:11px;background:var(--amber-soft);border:1px solid var(--amber);">
+                  <div style="font-weight:700;font-size:13px;">Bẫy #${mi + 1} (Lớp ${m.grade} — ${global.UI.escapeHTML(m.title)})</div>
+                  <div style="font-size:13.5px;margin-top:4px;line-height:1.5;">${global.UI.escapeHTML(m.trap)}</div>
+                </div>`).join('') : '<p class="muted">Môn này chưa có danh sách bẫy riêng — hãy chuyển thẳng sang Chặng 3 Bắn nhanh nhé!</p>'}
+            </div>
+            <div class="row-between mt-3">
+              <button type="button" class="btn btn-outline btn-sm" onclick="CramModule.setStage(1)">← Chặng 1</button>
+              <button type="button" class="btn btn-primary" onclick="CramModule.setStage(3)">Sang Chặng 3: Bắn nhanh →</button>
+            </div>
+          </section>
+        ` : ''}
+
+        ${cramStage === 3 ? `
+          <section class="ed-card">
+            <div class="row-between mb-2" style="gap:6px;flex-wrap:wrap;">
+              <h3 class="font-editorial" style="margin:0;font-size:17px;">🎯 Chặng 3: Bắn nhanh ${cramData.drills.length} câu trọng tâm</h3>
+              <span class="badge badge-success font-mono-num">Đúng ${rightDrill}/${cramData.drills.length}</span>
+            </div>
+            <div class="stack-md">
+              ${cramData.drills.length ? cramData.drills.map((q, qi) => {
+                const picked = cramDrillAnswers[q.id];
+                const rightIdx = (q.answerIndex !== undefined && q.answerIndex !== null) ? Number(q.answerIndex) : Number(q.answer);
+                const done = picked !== undefined;
+                return `
+                  <div style="padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-alt);">
+                    <div class="row-wrap mb-1" style="gap:6px;">
+                      <span class="badge badge-slate">Câu ${qi + 1}</span>
+                      ${q._fromWrongBook ? '<span class="badge badge-danger">📕 Từ Sổ lỗi sai của bạn</span>' : ''}
+                    </div>
+                    <div style="font-weight:600;font-size:14px;margin:4px 0 8px;">${global.UI.escapeHTML(q.prompt)}</div>
+                    <div class="stack-sm">
+                      ${(q.options || []).map((opt, oi) => {
+                        let bCol = 'var(--border)', bg = 'var(--surface)';
+                        if (done) {
+                          if (oi === rightIdx) { bCol = 'var(--success)'; bg = 'var(--success-soft)'; }
+                          else if (oi === picked) { bCol = 'var(--danger)'; bg = 'var(--danger-soft)'; }
+                        }
+                        return `<button type="button" ${done ? 'disabled' : ''} onclick="CramModule.answerDrill('${q.id}', ${oi})"
+                          style="width:100%;min-height:42px;text-align:left;padding:8px 11px;border-radius:10px;border:1.5px solid ${bCol};background:${bg};color:var(--text);cursor:${done ? 'default' : 'pointer'};font-size:13.5px;">
+                          <strong>${String.fromCharCode(65 + oi)}.</strong> ${global.UI.escapeHTML(opt)}
+                        </button>`;
+                      }).join('')}
+                    </div>
+                    ${done && q.explanation ? `<div class="mt-2 muted" style="font-size:12.5px;">💡 ${global.UI.escapeHTML(q.explanation)}</div>` : ''}
+                  </div>`;
+              }).join('') : '<p class="muted">Chưa có câu trắc nghiệm nhanh cho môn này.</p>'}
+            </div>
+            <div class="row-between mt-3" style="gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="CramModule.setStage(2)">← Chặng 2</button>
+              <button type="button" class="btn btn-primary" onclick="CramModule.finish()">✅ Hoàn thành Kén Cấp Cứu (+15 Xu)</button>
+            </div>
+          </section>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  global.CramModule = {
+    buildPack: buildCramPack,
+    _stopTimer: stopCramTimer,
+    open: (subj) => {
+      if (subj) cramSubject = subj;
+      cramActive = false;
+      cramFinished = false;
+      stopCramTimer();
+      renderCram();
+    },
+    close: closeUniqueOverlay,
+    setSubject: (s) => { cramSubject = s; renderCram(); },
+    setMinutes: (m) => { cramMinutes = m; renderCram(); },
+    setStage: (st) => { cramStage = st; renderCram(); },
+    start: () => {
+      cramData = buildCramPack(cramSubject);
+      cramDrillAnswers = {};
+      cramStage = 1;
+      cramActive = true;
+      cramFinished = false;
+      cramRemainSec = cramMinutes * 60;
+      stopCramTimer();
+      cramTimer = setInterval(() => {
+        cramRemainSec--;
+        const el = document.getElementById('cram-clock-badge');
+        if (el) el.textContent = `⏱️ ${fmtCramClock(cramRemainSec)}`;
+        if (cramRemainSec <= 0) {
+          stopCramTimer();
+          global.UI.showToast('⏰ Hết giờ Kén Cấp Cứu! Chúc bạn làm bài thật tốt!', 'info');
+        }
+      }, 1000);
+      renderCram();
+    },
+    answerDrill: (qid, oi) => {
+      if (cramDrillAnswers[qid] !== undefined) return;
+      cramDrillAnswers[qid] = oi;
+      renderCram();
+    },
+    finish: () => {
+      stopCramTimer();
+      if (!cramFinished) {
+        cramFinished = true;
+        const s = global.AppState.get();
+        s.coins += 15;
+        global.AppState.logActivity(`Hoàn thành Kén Cấp Cứu (${cramMinutes} phút, môn ${cramSubject}) (+15 Xu)`);
+        global.AppState.save();
+        global.UI.showToast('⚡ Đã nạp xong Kén Cấp Cứu! +15 Xu — Chúc bạn thi tốt!', 'reward');
+      }
+      closeUniqueOverlay();
+    }
+  };
+})(window);
+
+
+
+/* ============================================================================
+   V11 UNIQUE EXAM SUITE — 100% OFFLINE, ZERO EXTERNAL LIBRARIES
+   1. GoalCompassModule:   🎯 La bàn Điểm mục tiêu Khối thi
+   2. ExamPlannerModule:   📅 Lịch Ôn Thi Đếm Ngược Tự Động (+ Dời lịch 1 ngày)
+   3. RubricScannerModule: 🔍 Máy Soi Từ Khóa Chấm Điểm Tự Luận
+============================================================================ */
+
+(function (global) {
+  function getAcctId() {
+    const u = global.API ? global.API.getSavedUser() : null;
+    return u ? (u.id || u.username || 'guest') : 'guest';
+  }
+  function closeOv() {
+    const ov = document.getElementById('unique-feature-overlay');
+    if (ov) { ov.classList.add('hidden'); ov.innerHTML = ''; }
+    if (global.CramModule && typeof global.CramModule._stopTimer === 'function') {
+      global.CramModule._stopTimer();
+    }
+  }
+  function normVN(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  const SUBJ_NAMES = {
+    math: 'Toán', phys: 'Vật lí', chem: 'Hóa học', bio: 'Sinh học',
+    lit: 'Ngữ văn', hist: 'Lịch sử', geo: 'Địa lí', eng: 'Tiếng Anh', tin: 'Tin học'
+  };
+
+  // --------------------------------------------------------------------------
+  // 1. GOAL COMPASS MODULE — LA BÀN ĐIỂM MỤC TIÊU KHỐI THI
+  // --------------------------------------------------------------------------
+  const EXAM_GROUPS = {
+    A00: { name: 'Khối A00 (Toán – Lí – Hóa)', subjects: ['math', 'phys', 'chem'] },
+    A01: { name: 'Khối A01 (Toán – Lí – Anh)', subjects: ['math', 'phys', 'eng'] },
+    B00: { name: 'Khối B00 (Toán – Hóa – Sinh)', subjects: ['math', 'chem', 'bio'] },
+    C00: { name: 'Khối C00 (Văn – Sử – Địa)', subjects: ['lit', 'hist', 'geo'] },
+    D01: { name: 'Khối D01 (Toán – Văn – Anh)', subjects: ['math', 'lit', 'eng'] },
+    D07: { name: 'Khối D07 (Toán – Hóa – Anh)', subjects: ['math', 'chem', 'eng'] },
+    A02: { name: 'Khối A02 (Toán – Lí – Sinh)', subjects: ['math', 'phys', 'bio'] },
+    C01: { name: 'Khối C01 (Văn – Toán – Lí)', subjects: ['lit', 'math', 'phys'] }
+  };
+
+  function goalKey() { return `hoctapmienphi_goal_v1_${getAcctId()}`; }
+  function loadGoal() {
+    try {
+      const raw = localStorage.getItem(goalKey());
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return { group: 'A00', targetTotal: 25.5, bonus: 0, manualScores: {} };
+  }
+  function saveGoal(g) {
+    try { localStorage.setItem(goalKey(), JSON.stringify(g)); } catch (_) {}
+  }
+
+  function getActualAvg10(subject) {
+    const st = global.AppState ? global.AppState.get() : null;
+    const hist = (st && Array.isArray(st.quizHistory)) ? st.quizHistory.filter((r) => r.subject === subject) : [];
+    if (!hist.length) return null;
+    const avgPct = hist.reduce((s, r) => s + (Number(r.percent) || 0), 0) / hist.length;
+    return Number((avgPct / 10).toFixed(2));
+  }
+
+  function analyzeGoal(cfg) {
+    const gObj = EXAM_GROUPS[cfg.group] || EXAM_GROUPS.A00;
+    const effectiveTarget = Math.max(3, Math.min(30, Number(cfg.targetTotal || 25) - Number(cfg.bonus || 0)));
+    const perSubjTarget = Number((effectiveTarget / 3).toFixed(2));
+
+    const breakdown = gObj.subjects.map((subj) => {
+      const autoVal = getActualAvg10(subj);
+      const manualVal = cfg.manualScores && cfg.manualScores[subj] !== undefined && cfg.manualScores[subj] !== ''
+        ? Number(cfg.manualScores[subj])
+        : null;
+      const current = manualVal !== null && !Number.isNaN(manualVal) ? manualVal : (autoVal !== null ? autoVal : 6.5);
+      const source = manualVal !== null && !Number.isNaN(manualVal) ? 'Tự nhập' : (autoVal !== null ? 'Điểm luyện tập thật' : 'Mặc định 6,5 (chưa thi)');
+      const gap = Number(Math.max(0, perSubjTarget - current).toFixed(2));
+      return { subject: subj, label: SUBJ_NAMES[subj] || subj, current, target: perSubjTarget, gap, source };
+    });
+
+    const sumCurrent = Number((breakdown.reduce((s, b) => s + b.current, 0) + Number(cfg.bonus || 0)).toFixed(2));
+    const totalGap = Number(Math.max(0, Number(cfg.targetTotal || 25) - sumCurrent).toFixed(2));
+
+    // Compute weekly time allocation weights proportional to gap (+ baseline 0.5 so achieved subjects still get maintenance)
+    const weightSum = breakdown.reduce((s, b) => s + (b.gap + 0.6), 0);
+    breakdown.forEach((b) => {
+      b.timeSharePct = Math.round(((b.gap + 0.6) / weightSum) * 100);
+    });
+    const priorityOrder = breakdown.slice().sort((a, b) => b.gap - a.gap);
+
+    return { group: cfg.group, groupName: gObj.name, targetTotal: Number(cfg.targetTotal || 25), bonus: Number(cfg.bonus || 0), sumCurrent, totalGap, breakdown, priorityOrder };
+  }
+
+  function renderGoalCompass() {
+    const ov = document.getElementById('unique-feature-overlay');
+    if (!ov) return;
+    ov.classList.remove('hidden');
+    const cfg = loadGoal();
+    const an = analyzeGoal(cfg);
+
+    ov.innerHTML = `
+      <div class="unique-shell">
+        <div class="row-between mb-3" style="gap:8px;flex-wrap:wrap;">
+          <div>
+            <span class="badge badge-teal">🎯 Tính ngược mục tiêu điểm thi</span>
+            <h2 class="font-editorial" style="margin:4px 0 0;font-size:21px;">La bàn Điểm mục tiêu Khối thi</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="GoalCompassModule.close()">✕ Đóng</button>
+        </div>
+
+        <section class="ed-card mb-3">
+          <div class="grid-2" style="gap:10px;">
+            <div>
+              <label for="gc-group" style="font-weight:700;font-size:12.5px;display:block;margin-bottom:4px;">Khối thi mục tiêu:</label>
+              <select id="gc-group" class="input" onchange="GoalCompassModule.updateField('group', this.value)">
+                ${Object.entries(EXAM_GROUPS).map(([k, v]) => `<option value="${k}" ${cfg.group === k ? 'selected' : ''}>${v.name}</option>`).join('')}
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label for="gc-target" style="font-weight:700;font-size:12.5px;display:block;margin-bottom:4px;">Mục tiêu (thang 30):</label>
+                <input id="gc-target" type="number" min="12" max="30" step="0.25" class="input" value="${cfg.targetTotal}" onchange="GoalCompassModule.updateField('targetTotal', Number(this.value))" />
+              </div>
+              <div>
+                <label for="gc-bonus" style="font-weight:700;font-size:12.5px;display:block;margin-bottom:4px;">Điểm ưu tiên:</label>
+                <input id="gc-bonus" type="number" min="0" max="2.75" step="0.25" class="input" value="${cfg.bonus}" onchange="GoalCompassModule.updateField('bonus', Number(this.value))" />
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3" style="padding:12px 14px;border-radius:12px;background:${an.totalGap <= 0 ? 'var(--success-soft)' : 'var(--primary-soft)'};border:1px solid ${an.totalGap <= 0 ? 'var(--success)' : 'var(--primary)'};">
+            <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+              <div>
+                <div class="muted" style="font-size:12px;">Tổng điểm ước tính hiện tại (${an.group})</div>
+                <strong class="font-mono-num" style="font-size:24px;">${an.sumCurrent} / ${an.targetTotal} điểm</strong>
+              </div>
+              <span class="badge ${an.totalGap <= 0 ? 'badge-success' : 'badge-amber'}" style="font-size:13px;">
+                ${an.totalGap <= 0 ? '🎉 Đã vượt mục tiêu!' : `Cần bù thêm +${an.totalGap} điểm`}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section class="ed-card mb-3">
+          <h3 class="font-editorial" style="margin:0 0 10px;font-size:16.5px;">📊 Soi chi tiết từng môn &amp; Chia tỷ trọng ôn tuần này</h3>
+          <div class="stack-md">
+            ${an.breakdown.map((b) => {
+              const pct = Math.min(100, Math.round((b.current / 10) * 100));
+              const col = b.gap <= 0 ? 'var(--success)' : (b.gap >= 1.5 ? 'var(--danger)' : 'var(--amber)');
+              return `
+                <div style="padding:11px 12px;border-radius:12px;background:var(--surface-alt);border:1px solid var(--border);">
+                  <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                    <strong>${b.label} <span class="muted" style="font-weight:400;font-size:12px;">(${b.source})</span></strong>
+                    <span class="badge ${b.gap <= 0 ? 'badge-success' : 'badge-amber'}">
+                      ${b.gap <= 0 ? '✅ Đạt mục tiêu' : `Thiếu +${b.gap}đ`} • Nên dành ${b.timeSharePct}% giờ ôn
+                    </span>
+                  </div>
+                  <div class="goal-bar-track">
+                    <div class="goal-bar-fill" style="width:${pct}%;background:${col};"></div>
+                  </div>
+                  <div class="row-between mt-2" style="gap:8px;flex-wrap:wrap;">
+                    <span class="font-mono-num" style="font-size:12.5px;">Hiện tại: <strong>${b.current}</strong> / Mục tiêu: <strong>${b.target}</strong></span>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <label style="font-size:11.5px;" class="muted">Tự nhập điểm:</label>
+                      <input type="number" min="0" max="10" step="0.25" class="input" style="width:78px;padding:4px 8px;min-height:32px;font-size:12.5px;"
+                        placeholder="Tự động" value="${cfg.manualScores && cfg.manualScores[b.subject] !== undefined ? cfg.manualScores[b.subject] : ''}"
+                        onchange="GoalCompassModule.setManualScore('${b.subject}', this.value)" />
+                    </div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+          <div class="mt-3 row-between" style="gap:8px;flex-wrap:wrap;">
+            <span class="muted" style="font-size:12.5px;">Ưu tiên số 1 tuần này: <strong>${an.priorityOrder[0].label}</strong> (${an.priorityOrder[0].timeSharePct}% thời lượng)</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="ExamPlannerModule.openFromGoal()">📅 Tạo Lịch Ôn Thi theo La bàn này →</button>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  global.GoalCompassModule = {
+    groups: EXAM_GROUPS,
+    load: loadGoal,
+    analyze: () => analyzeGoal(loadGoal()),
+    open: renderGoalCompass,
+    close: closeOv,
+    updateField: (k, v) => {
+      const cfg = loadGoal();
+      cfg[k] = v;
+      saveGoal(cfg);
+      renderGoalCompass();
+    },
+    setManualScore: (subj, val) => {
+      const cfg = loadGoal();
+      if (!cfg.manualScores) cfg.manualScores = {};
+      if (val === '' || val === null) delete cfg.manualScores[subj];
+      else cfg.manualScores[subj] = Math.max(0, Math.min(10, Number(val)));
+      saveGoal(cfg);
+      renderGoalCompass();
+    }
+  };
+
+  // --------------------------------------------------------------------------
+  // 2. EXAM PLANNER MODULE — LỊCH ÔN THI ĐẾM NGƯỢC TỰ ĐỘNG (+ DỜI LỊCH 1 NGÀY)
+  // --------------------------------------------------------------------------
+  function planKey() { return `hoctapmienphi_planner_v1_${getAcctId()}`; }
+  function loadPlan() {
+    try {
+      const raw = localStorage.getItem(planKey());
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return null;
+  }
+  function savePlan(p) {
+    try { localStorage.setItem(planKey(), JSON.stringify(p)); } catch (_) {}
+  }
+
+  function addDaysStr(baseYmd, delta) {
+    const parts = baseYmd.split('-').map(Number);
+    const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + delta));
+    return d.toISOString().slice(0, 10);
+  }
+  function todayYmd() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  function fmtDM(ymd) {
+    const p = ymd.split('-');
+    return p.length === 3 ? `${p[2]}/${p[1]}` : ymd;
+  }
+
+  function buildSmartPlan(examName, daysLeft, dailyMins) {
+    const totalDays = Math.max(3, Math.min(60, Number(daysLeft) || 14));
+    const mins = Math.max(20, Math.min(120, Number(dailyMins) || 45));
+    const goalAn = global.GoalCompassModule.analyze();
+    const prioSubjects = goalAn.priorityOrder.map((x) => x.subject);
+
+    // Pull WrongBook due count & Domino gap links
+    const wbList = (global.WrongBook && typeof global.WrongBook.load === 'function') ? (global.WrongBook.load() || []) : [];
+    const domState = (global.DominoModule && typeof global.DominoModule.loadState === 'function') ? (global.DominoModule.loadState() || {}) : {};
+    const gapChains = (global.DominoModule && global.DominoModule.chains)
+      ? global.DominoModule.chains.filter((ch) => ch.links.some((lk) => domState[lk.id] === 'gap'))
+      : [];
+
+    const start = todayYmd();
+    const days = [];
+    for (let i = 0; i < totalDays; i++) {
+      const subj = prioSubjects[i % prioSubjects.length] || 'math';
+      const subjLabel = SUBJ_NAMES[subj] || subj;
+      const t1 = Math.round(mins * 0.35);
+      const t2 = Math.round(mins * 0.35);
+      const t3 = Math.max(5, mins - t1 - t2);
+      const tasks = [];
+
+      if (i === totalDays - 1) {
+        tasks.push(`⚡ Chạy Kén Cấp Cứu 10 phút cho cả 3 môn khối ${goalAn.group}`);
+        tasks.push(`📝 Đọc lướt lại bẫy hay sai, đi ngủ sớm trước 22h30`);
+      } else {
+        if (gapChains.length && i % 2 === 0) {
+          const gc = gapChains[i % gapChains.length];
+          tasks.push(`🦴 (${t1}p) Vá mắt xích Domino bị hổng: ${gc.title}`);
+        } else {
+          tasks.push(`📚 (${t1}p) Đọc tóm tắt & công thức 1 bài SGK ${subjLabel}`);
+        }
+
+        if (wbList.length > 0) {
+          tasks.push(`📕 (${t2}p) Quét Sổ lỗi sai (hiện có ${wbList.length} câu cần ôn)`);
+        } else {
+          tasks.push(`🎓 (${t2}p) Bắt 2 lỗi Học trò AI hoặc Soi 1 đề Tự luận ${subjLabel}`);
+        }
+
+        tasks.push(`⏱️ (${t3}p) Luyện 5–10 câu trắc nghiệm ${subjLabel} tính giờ`);
+      }
+
+      days.push({
+        dayNum: i + 1,
+        date: addDaysStr(start, i),
+        subject: subj,
+        tasks,
+        done: false
+      });
+    }
+
+    return {
+      examName: examName || `Ôn thi khối ${goalAn.group}`,
+      group: goalAn.group,
+      dailyMins: mins,
+      shiftsCount: 0,
+      days
+    };
+  }
+
+  let planShowAll = false;
+
+  function renderExamPlanner() {
+    const ov = document.getElementById('unique-feature-overlay');
+    if (!ov) return;
+    ov.classList.remove('hidden');
+    const plan = loadPlan();
+    const goalAn = global.GoalCompassModule.analyze();
+
+    if (!plan) {
+      ov.innerHTML = `
+        <div class="unique-shell">
+          <div class="row-between mb-3" style="gap:8px;flex-wrap:wrap;">
+            <div>
+              <span class="badge badge-teal">📅 Chia lịch thông minh từ La bàn + Sổ lỗi sai</span>
+              <h2 class="font-editorial" style="margin:4px 0 0;font-size:21px;">Lịch Ôn Thi Đếm Ngược Tự Động</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="ExamPlannerModule.close()">✕ Đóng</button>
+          </div>
+
+          <section class="ed-card">
+            <p class="muted" style="margin-top:0;font-size:13.5px;">
+              Hệ thống tự đọc môn đang thiếu điểm ở <strong>La bàn Khối ${goalAn.group}</strong>, câu tồn trong <strong>Sổ lỗi sai</strong> và mắt xích <strong>Domino</strong> để chia sẵn thực đơn từng ngày vừa sức.
+            </p>
+            <div class="stack-sm">
+              <div>
+                <label for="ep-name" style="font-weight:700;font-size:13px;display:block;margin-bottom:4px;">Tên kỳ thi sắp tới:</label>
+                <input id="ep-name" type="text" class="input" value="Thi Giữa kỳ / Khối ${goalAn.group}" />
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div>
+                  <label for="ep-days" style="font-weight:700;font-size:13px;display:block;margin-bottom:4px;">Còn bao nhiêu ngày nữa thi?</label>
+                  <input id="ep-days" type="number" min="3" max="60" class="input" value="14" />
+                </div>
+                <div>
+                  <label for="ep-mins" style="font-weight:700;font-size:13px;display:block;margin-bottom:4px;">Thời gian rảnh mỗi ngày:</label>
+                  <select id="ep-mins" class="input">
+                    <option value="25">25 phút / ngày (nhẹ nhàng)</option>
+                    <option value="45" selected>45 phút / ngày (tiêu chuẩn)</option>
+                    <option value="60">60 phút / ngày (tăng tốc)</option>
+                    <option value="90">90 phút / ngày (nước rút)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary w-full mt-4" style="min-height:46px;" onclick="ExamPlannerModule.createFromForm()">📅 Tạo Lịch Ôn Thi Ngay</button>
+          </section>
+        </div>
+      `;
+      return;
+    }
+
+    const doneCount = plan.days.filter((d) => d.done).length;
+    const pct = Math.round((doneCount / Math.max(1, plan.days.length)) * 100);
+    const visibleDays = planShowAll ? plan.days : plan.days.slice(0, 7);
+
+    ov.innerHTML = `
+      <div class="unique-shell">
+        <div class="row-between mb-3" style="gap:8px;flex-wrap:wrap;">
+          <div>
+            <div class="row-wrap" style="gap:6px;">
+              <span class="badge badge-teal">${global.UI.escapeHTML(plan.examName)}</span>
+              <span class="badge badge-amber font-mono-num">${doneCount}/${plan.days.length} ngày (${pct}%)</span>
+            </div>
+            <h2 class="font-editorial" style="margin:4px 0 0;font-size:21px;">📅 Lịch Ôn Thi (${plan.dailyMins} phút/ngày)</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="ExamPlannerModule.close()">✕ Đóng</button>
+        </div>
+
+        <section class="ed-card mb-3">
+          <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+            <span style="font-size:13px;">Lỡ hôm nay bận không kịp học? Không cần bỏ cuộc:</span>
+            <div class="row-wrap" style="gap:6px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="ExamPlannerModule.shiftOneDay()">⏭️ Hôm nay bận — Dời lịch 1 ngày</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="ExamPlannerModule.reset()">🔄 Lập lịch mới</button>
+            </div>
+          </div>
+          ${plan.shiftsCount ? `<div class="muted mt-2" style="font-size:12px;">Đã dời lịch linh hoạt ${plan.shiftsCount} lần (giữ nguyên toàn bộ ngày đã hoàn thành).</div>` : ''}
+        </section>
+
+        <div class="stack-sm">
+          ${visibleDays.map((d, idx) => `
+            <div class="plan-day-card ${d.done ? 'done' : ''}">
+              <div class="row-between mb-1" style="gap:8px;flex-wrap:wrap;">
+                <strong>Ngày ${d.dayNum} (${fmtDM(d.date)}) • Trọng tâm: ${SUBJ_NAMES[d.subject] || d.subject}</strong>
+                <button type="button" class="btn ${d.done ? 'btn-outline' : 'btn-primary'} btn-xs" onclick="ExamPlannerModule.toggleDay(${idx})">
+                  ${d.done ? '✅ Đã xong' : '⬜ Đánh dấu xong (+10 Xu)'}
+                </button>
+              </div>
+              <ul style="margin:6px 0 0 18px;padding:0;font-size:13px;line-height:1.5;">
+                ${d.tasks.map((t) => `<li>${global.UI.escapeHTML(t)}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+
+        ${plan.days.length > 7 ? `
+          <div class="mt-3" style="text-align:center;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="ExamPlannerModule.toggleShowAll()">
+              ${planShowAll ? 'Thu gọn (7 ngày đầu)' : `Xem toàn bộ ${plan.days.length} ngày`}
+            </button>
+          </div>` : ''}
+      </div>
+    `;
+  }
+
+  global.ExamPlannerModule = {
+    load: loadPlan,
+    build: buildSmartPlan,
+    open: () => { planShowAll = false; renderExamPlanner(); },
+    openFromGoal: () => {
+      planShowAll = false;
+      const g = global.GoalCompassModule.load();
+      const p = buildSmartPlan(`Ôn thi Khối ${g.group}`, 14, 45);
+      savePlan(p);
+      global.UI.showToast(`📅 Đã tạo Lịch Ôn Thi 14 ngày theo La bàn Khối ${g.group}!`, 'success');
+      renderExamPlanner();
+    },
+    close: closeOv,
+    createFromForm: () => {
+      const name = document.getElementById('ep-name')?.value?.trim() || 'Lịch ôn thi';
+      const days = Number(document.getElementById('ep-days')?.value || 14);
+      const mins = Number(document.getElementById('ep-mins')?.value || 45);
+      const p = buildSmartPlan(name, days, mins);
+      savePlan(p);
+      global.UI.showToast(`📅 Đã tạo lịch ${p.days.length} ngày (${p.dailyMins} phút/ngày)!`, 'success');
+      renderExamPlanner();
+    },
+    toggleDay: (idx) => {
+      const p = loadPlan();
+      if (!p || !p.days[idx]) return;
+      const wasDone = p.days[idx].done;
+      p.days[idx].done = !wasDone;
+      savePlan(p);
+      if (!wasDone) {
+        const s = global.AppState.get();
+        s.coins += 10;
+        global.AppState.logActivity(`Hoàn thành Ngày ${p.days[idx].dayNum} Lịch Ôn Thi (+10 Xu)`);
+        global.AppState.save();
+        global.UI.showToast('✅ Xong mục tiêu ngày! +10 Xu', 'reward');
+      }
+      renderExamPlanner();
+    },
+    shiftOneDay: () => {
+      const p = loadPlan();
+      if (!p) return;
+      p.days.forEach((d) => {
+        if (!d.done) d.date = addDaysStr(d.date, 1);
+      });
+      p.shiftsCount = (p.shiftsCount || 0) + 1;
+      savePlan(p);
+      global.UI.showToast('⏭️ Đã dời các ngày chưa học sang +1 ngày mà không mất tiến độ!', 'info');
+      renderExamPlanner();
+      return p;
+    },
+    toggleShowAll: () => { planShowAll = !planShowAll; renderExamPlanner(); },
+    reset: () => {
+      try { localStorage.removeItem(planKey()); } catch (_) {}
+      renderExamPlanner();
+    }
+  };
+
+  // --------------------------------------------------------------------------
+  // 3. RUBRIC SCANNER MODULE — MÁY SOI TỪ KHÓA CHẤM ĐIỂM TỰ LUẬN
+  // --------------------------------------------------------------------------
+  const RUBRIC_PROMPTS = [
+    {
+      id: 'rub-math-1', subject: 'math', subjLabel: 'Toán 11–12',
+      title: 'Giải phương trình log₂(x - 1) + log₂(x + 1) = 3',
+      samplePartial: 'Ta có log2(x^2 - 1) = 3 suy ra x^2 - 1 = 8 nên x^2 = 9, giải ra x = 3 và x = -3.',
+      criteria: [
+        { label: 'Đặt điều kiện xác định (x > 1)', points: 0.25, keywords: ['x > 1', 'x>1', 'dieu kien', 'dkxd', 'x - 1 > 0'], penaltyTip: 'Thiếu điều kiện xác định thường bị trừ ngay 0,25đ dù ra đúng số.' },
+        { label: 'Biến đổi gộp logarit về x² - 1 = 8', points: 0.25, keywords: ['x^2 - 1 = 8', 'x2 - 1 = 8', 'x^2=9', 'x^2 = 9', '2^3'], penaltyTip: 'Cần ghi rõ bước khử logarit (x² - 1 = 2³ = 8).' },
+        { label: 'Tìm được hai nghiệm x = 3 và x = -3', points: 0.25, keywords: ['x = 3', 'x=3'], penaltyTip: 'Cần nêu rõ nghiệm tìm được sau khi giải phương trình bậc hai.' },
+        { label: 'Đối chiếu điều kiện, loại x = -3 và kết luận S = {3}', points: 0.25, keywords: ['loai', 'thoa man', 'nhan x = 3', 'ket luan', 's = {3}'], penaltyTip: 'Quên đối chiếu điều kiện để loại nghiệm ngoại lai x = -3 mất ngay 0,25đ!' }
+      ]
+    },
+    {
+      id: 'rub-math-2', subject: 'math', subjLabel: 'Toán 12',
+      title: 'Tìm cực trị hàm số y = x³ - 3x + 2',
+      samplePartial: 'Đạo hàm y\' = 3x^2 - 3. Cho y\' = 0 được x = 1 và x = -1.',
+      criteria: [
+        { label: 'Nêu tập xác định D = ℝ', points: 0.25, keywords: ['d = r', 'd=r', 'tap xac dinh', 'txd'], penaltyTip: 'Bài tự luận khảo sát hàm số luôn chấm 0,25đ cho dòng Tập xác định.' },
+        { label: 'Tính đúng đạo hàm y\' = 3x² - 3 và nghiệm x = ±1', points: 0.25, keywords: ['3x^2 - 3', '3x2 - 3', 'x = 1', 'x = -1'], penaltyTip: 'Ghi đầy đủ biểu thức đạo hàm và các nghiệm của y\' = 0.' },
+        { label: 'Xét dấu y\' (hoặc bảng biến thiên / y\'\')', points: 0.25, keywords: ['bang bien thien', 'bbt', 'doi dau', 'y\'\'', 'y"', 'dong bien', 'nghich bien'], penaltyTip: 'Phải chỉ ra sự đổi dấu của y\' hoặc dùng đạo hàm cấp hai y\'\'.' },
+        { label: 'Kết luận rõ giá trị cực đại y_CĐ = 4 (x = -1) và cực tiểu y_CT = 0 (x = 1)', points: 0.25, keywords: ['cuc dai', 'cuc tieu', 'ycd', 'yct', '4', '0'], penaltyTip: 'Phân biệt rõ điểm cực trị (x) và giá trị cực trị (y).' }
+      ]
+    },
+    {
+      id: 'rub-phys-1', subject: 'phys', subjLabel: 'Vật lí 10',
+      title: 'Giải thích vì sao hành khách ngả về phía trước khi xe phanh gấp',
+      samplePartial: 'Khi xe phanh gấp thì người bị đẩy về phía trước do lực phanh.',
+      criteria: [
+        { label: 'Gọi đúng tên hiện tượng: Quán tính (Định luật I Newton)', points: 0.5, keywords: ['quan tinh', 'dinh luat i', 'dinh luat 1', 'newton'], penaltyTip: 'Không được viết "do lực quán tính đẩy" ở bậc THPT — phải nêu do QUÁN TÍNH (xu hướng bảo toàn vận tốc).' },
+        { label: 'Phân tích phần chân dừng lại cùng xe nhờ ma sát', points: 0.25, keywords: ['chan', 'dung lai', 'cham lai', 'ma sat'], penaltyTip: 'Nêu rõ phần thân dưới (chân) tiếp xúc sàn xe nên giảm tốc theo xe.' },
+        { label: 'Phân tích phần thân trên tiếp tục chuyển động theo vận tốc cũ nên ngả về trước', points: 0.25, keywords: ['than tren', 'tiep tuc chuyen dong', 'van toc cu', 'nga ve phia truoc'], penaltyTip: 'Cần mô tả sự khác biệt giữa phần thân trên và phần chân.' }
+      ]
+    },
+    {
+      id: 'rub-phys-2', subject: 'phys', subjLabel: 'Vật lí 11',
+      title: 'Tính cường độ dòng điện I khi nguồn E = 12 V, r = 1 Ω nối với R = 5 Ω',
+      samplePartial: 'I = 12 / (5 + 1) = 2.',
+      criteria: [
+        { label: 'Viết công thức Định luật Ôm cho toàn mạch I = E / (R + r)', points: 0.5, keywords: ['e / (r + r)', 'e/(r+r)', 'dinh luat om', 'toan mach'], penaltyTip: 'Thiếu công thức gốc trước khi thay số thường bị trừ 0,25–0,5đ.' },
+        { label: 'Thay số đúng và tính ra kết quả 2', points: 0.25, keywords: ['2'], penaltyTip: 'Kiểm tra phép cộng R + r = 6 Ω ở mẫu số.' },
+        { label: 'Ghi đầy đủ đơn vị Ampe (A)', points: 0.25, keywords: ['2 a', '2a', 'ampe'], penaltyTip: 'Bẫy kinh điển Vật lí: thiếu đơn vị (A) mất ngay 0,25đ!' }
+      ]
+    },
+    {
+      id: 'rub-chem-1', subject: 'chem', subjLabel: 'Hóa học 12',
+      title: 'Viết phương trình phản ứng este hóa giữa CH₃COOH và C₂H₅OH',
+      samplePartial: 'CH3COOH + C2H5OH -> CH3COOC2H5 + H2O',
+      criteria: [
+        { label: 'Viết đúng công thức sản phẩm este CH₃COOC₂H₅ và H₂O', points: 0.5, keywords: ['ch3cooc2h5', 'h2o'], penaltyTip: 'Đừng quên sản phẩm phụ H₂O!' },
+        { label: 'Ghi đúng mũi tên thuận nghịch (⇌)', points: 0.25, keywords: ['thuan nghich', '⇌', '<=>', 'hai chieu'], penaltyTip: 'Phản ứng este hóa là phản ứng THUẬN NGHỊCH (⇌), dùng mũi tên 1 chiều bị trừ điểm.' },
+        { label: 'Ghi đủ điều kiện xúc tác H₂SO₄ đặc và đun nóng (t°)', points: 0.25, keywords: ['h2so4', 'dac', 't°', 'dun nong', 'nhiet do'], penaltyTip: 'Thiếu điều kiện "H₂SO₄ đặc, t°" mất ngay 0,25đ biểu điểm Hóa hữu cơ.' }
+      ]
+    },
+    {
+      id: 'rub-chem-2', subject: 'chem', subjLabel: 'Hóa học 10',
+      title: 'Xác định chất khử và chất oxi hóa trong phản ứng Zn + 2HCl → ZnCl₂ + H₂',
+      samplePartial: 'Zn là chất khử, HCl là chất oxi hóa.',
+      criteria: [
+        { label: 'Nêu sự thay đổi số oxi hóa: Zn từ 0 lên +2, H từ +1 xuống 0', points: 0.5, keywords: ['0 len +2', '0 -> +2', '+2', '+1 xuong 0', 'so oxi hoa'], penaltyTip: 'Chấm tự luận luôn yêu cầu chứng minh bằng sự thay đổi số oxi hóa.' },
+        { label: 'Kết luận Zn nhường e nên là chất khử', points: 0.25, keywords: ['zn', 'chat khu', 'nhuong'], penaltyTip: 'Nêu rõ Zn đóng vai trò chất khử (bị oxi hóa).' },
+        { label: 'Kết luận HCl (ion H⁺) nhận e nên là chất oxi hóa', points: 0.25, keywords: ['hcl', 'chat oxi hoa', 'nhan'], penaltyTip: 'Nêu rõ HCl là chất oxi hóa (bị khử).' }
+      ]
+    },
+    {
+      id: 'rub-bio-1', subject: 'bio', subjLabel: 'Sinh học 12',
+      title: 'Trình bày ý nghĩa sinh học của quá trình nguyên phân',
+      samplePartial: 'Nguyên phân giúp tế bào phân chia để cơ thể lớn lên.',
+      criteria: [
+        { label: 'Duy trì ổn định bộ NST lưỡng bội (2n) qua các thế hệ tế bào', points: 0.5, keywords: ['on dinh', '2n', 'bo nst', 'giong nhau'], penaltyTip: 'Từ khóa bắt buộc của Sinh học: "ổn định bộ NST 2n".' },
+        { label: 'Giúp cơ thể đa bào sinh trưởng, lớn lên và tái sinh mô bị tổn thương', points: 0.25, keywords: ['sinh truong', 'lon len', 'tai sinh', 'thay the'], penaltyTip: 'Nêu vai trò với cơ thể đa bào (sinh trưởng, thay thế tế bào già/chết).' },
+        { label: 'Là cơ sở của hình thức sinh sản vô tính ở sinh vật', points: 0.25, keywords: ['sinh san vo tinh', 'vo tinh'], penaltyTip: 'Thiếu ý "cơ sở của sinh sản vô tính" thường mất 0,25đ.' }
+      ]
+    },
+    {
+      id: 'rub-lit-1', subject: 'lit', subjLabel: 'Ngữ văn 10–12',
+      title: 'Nêu tác dụng của biện pháp tu từ điệp ngữ trong một đoạn thơ',
+      samplePartial: 'Điệp ngữ giúp nhấn mạnh cảm xúc của tác giả và làm câu thơ hay hơn.',
+      criteria: [
+        { label: 'Chỉ rõ từ/cụm từ được lặp lại trong văn bản (dẫn chứng cụ thể)', points: 0.25, keywords: ['tu "', 'cum tu', 'lap lai', 'dan chung', 'trong cau'], penaltyTip: 'Không chỉ ra từ ngữ cụ thể nào được điệp thì không ăn trọn điểm nhận diện.' },
+        { label: 'Tác dụng về nghệ thuật: tạo nhịp điệu, tăng tính nhạc, sự cân đối/liên kết', points: 0.5, keywords: ['nhip dieu', 'tinh nhac', 'am huong', 'sinh dong', 'hap dan'], penaltyTip: 'Đừng viết chung chung "làm câu thơ hay hơn" — hãy dùng từ khóa "tạo nhịp điệu, tăng tính nhạc".' },
+        { label: 'Tác dụng về nội dung: nhấn mạnh chủ đề, bộc lộ cảm xúc/thái độ cụ thể của tác giả', points: 0.25, keywords: ['nhan manh', 'cam xuc', 'thai do', 'khac sau', 'noi dung'], penaltyTip: 'Luôn tách rõ 2 vế: Tác dụng Nghệ thuật + Tác dụng Nội dung.' }
+      ]
+    },
+    {
+      id: 'rub-hist-1', subject: 'hist', subjLabel: 'Lịch sử 12',
+      title: 'Nêu ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945',
+      samplePartial: 'Cách mạng tháng Tám giúp nước ta giành độc lập và thành lập nước mới.',
+      criteria: [
+        { label: 'Phá tan xiềng xích thực dân Pháp, phát xít Nhật và lật đổ chế độ phong kiến', points: 0.25, keywords: ['phap', 'nhat', 'phong kien', 'lat do'], penaltyTip: 'Cần nêu đủ 3 thế lực bị lật đổ: Pháp, Nhật và chế độ phong kiến.' },
+        { label: 'Lập nên nước Việt Nam Dân chủ Cộng hòa (2/9/1945), mở ra kỷ nguyên độc lập tự do', points: 0.5, keywords: ['viet nam dan chu cong hoa', 'ky nguyen', 'doc lap', 'tu do'], penaltyTip: 'Từ khóa vàng: "nước Việt Nam Dân chủ Cộng hòa" và "kỷ nguyên mới: độc lập, tự do".' },
+        { label: 'Cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên thế giới', points: 0.25, keywords: ['co vu', 'the gioi', 'giai phong dan toc', 'thuoc dia'], penaltyTip: 'Đừng bỏ quên ý nghĩa quốc tế (0,25đ)!' }
+      ]
+    },
+    {
+      id: 'rub-geo-1', subject: 'geo', subjLabel: 'Địa lí 12',
+      title: 'Trình bày ảnh hưởng của biển Đông đến khí hậu Việt Nam',
+      samplePartial: 'Biển Đông làm cho nước ta có nhiều mưa và mát mẻ hơn.',
+      criteria: [
+        { label: 'Tăng độ ẩm của các khối khí qua biển, mang lại lượng mưa lớn và độ ẩm không khí cao (>80%)', points: 0.5, keywords: ['do am', 'mua lon', '80%', 'am uot'], penaltyTip: 'Cần nêu rõ cơ chế tăng độ ẩm và mang lại lượng mưa lớn.' },
+        { label: 'Làm giảm tính khắc nghiệt (điều hòa khí hậu): mùa đông bớt lạnh khô, mùa hạ bớt nóng bức', points: 0.25, keywords: ['dieu hoa', 'bot lanh', 'bot nong', 'khac nghiet'], penaltyTip: 'Dùng đúng thuật ngữ "điều hòa khí hậu / giảm tính khắc nghiệt".' },
+        { label: 'Tạo nên khí hậu mang đặc tính hải dương điều hòa (tránh hoang mạc hóa như các nước cùng vĩ độ)', points: 0.25, keywords: ['hai duong', 'hoang mac', 'cung vi do'], penaltyTip: 'So sánh với các nước cùng vĩ độ (không bị hoang mạc hóa) là điểm cộng ăn trọn biểu điểm.' }
+      ]
+    }
+  ];
+
+  function rubKey() { return `hoctapmienphi_rubric_v1_${getAcctId()}`; }
+  function loadRubProg() {
+    try {
+      const raw = localStorage.getItem(rubKey());
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return { masteredIds: [] };
+  }
+  function saveRubProg(d) {
+    try { localStorage.setItem(rubKey(), JSON.stringify(d)); } catch (_) {}
+  }
+
+  let rubIdx = 0;
+  let rubText = '';
+  let rubScanResult = null;
+
+  function scanRubric(item, answerText) {
+    const normAns = normVN(answerText);
+    let earned = 0;
+    let maxPts = 0;
+    const checks = item.criteria.map((c) => {
+      maxPts += c.points;
+      const hit = normAns.length > 0 && c.keywords.some((kw) => normAns.includes(normVN(kw)));
+      if (hit) earned += c.points;
+      return { ...c, hit };
+    });
+    earned = Number(earned.toFixed(2));
+    maxPts = Number(maxPts.toFixed(2));
+    const missedPts = Number((maxPts - earned).toFixed(2));
+    return { earned, maxPts, missedPts, fullScore: earned >= maxPts && maxPts > 0, checks };
+  }
+
+  function renderRubricScanner() {
+    const ov = document.getElementById('unique-feature-overlay');
+    if (!ov) return;
+    ov.classList.remove('hidden');
+    const prog = loadRubProg();
+    const item = RUBRIC_PROMPTS[rubIdx] || RUBRIC_PROMPTS[0];
+
+    ov.innerHTML = `
+      <div class="unique-shell">
+        <div class="row-between mb-3" style="gap:8px;flex-wrap:wrap;">
+          <div>
+            <div class="row-wrap" style="gap:6px;">
+              <span class="badge badge-teal">🔍 Chấm theo biểu điểm từ khóa</span>
+              <span class="badge badge-amber font-mono-num">Đã ăn trọn điểm ${prog.masteredIds.length}/${RUBRIC_PROMPTS.length} đề</span>
+            </div>
+            <h2 class="font-editorial" style="margin:4px 0 0;font-size:21px;">Máy Soi Từ Khóa Chấm Điểm Tự Luận</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="RubricScannerModule.close()">✕ Đóng</button>
+        </div>
+
+        <section class="ed-card mb-3">
+          <label for="rub-select" style="font-weight:700;font-size:13px;display:block;margin-bottom:5px;">Chọn đề tự luận hay mất điểm oan:</label>
+          <select id="rub-select" class="input" onchange="RubricScannerModule.selectPrompt(Number(this.value))">
+            ${RUBRIC_PROMPTS.map((p, i) => `<option value="${i}" ${i === rubIdx ? 'selected' : ''}>[${p.subjLabel}] ${global.UI.escapeHTML(p.title)}</option>`).join('')}
+          </select>
+
+          <div class="mt-3" style="padding:11px 13px;border-radius:11px;background:var(--surface-alt);border:1px solid var(--border);">
+            <div class="muted" style="font-size:12px;">Đề bài (${item.subjLabel}):</div>
+            <strong style="font-size:15px;">${global.UI.escapeHTML(item.title)}</strong>
+          </div>
+
+          <div class="mt-3">
+            <div class="row-between mb-1" style="gap:6px;flex-wrap:wrap;">
+              <label for="rub-textarea" style="font-weight:700;font-size:13px;">Gõ câu trả lời ngắn của bạn:</label>
+              <button type="button" class="btn btn-outline btn-xs" onclick="RubricScannerModule.fillSample()">✨ Chèn thử bài mẫu thiếu ý</button>
+            </div>
+            <textarea id="rub-textarea" class="input" rows="4" placeholder="Nhập lời giải / ý chính của bạn để hệ thống soi biểu điểm..." oninput="RubricScannerModule.setText(this.value)">${global.UI.escapeHTML(rubText)}</textarea>
+          </div>
+
+          <div class="mt-3 row-between" style="gap:8px;flex-wrap:wrap;">
+            <span class="muted" style="font-size:12px;">Đạt đủ 100% ý biểu điểm được thưởng +15 Xu</span>
+            <button type="button" class="btn btn-primary" onclick="RubricScannerModule.scan()">🔍 Soi Biểu Điểm Ngay</button>
+          </div>
+        </section>
+
+        ${rubScanResult ? `
+          <section class="ed-card">
+            <div class="row-between mb-3" style="gap:8px;flex-wrap:wrap;">
+              <div>
+                <div class="muted" style="font-size:12px;">Kết quả soi biểu điểm tự luận</div>
+                <strong class="font-mono-num" style="font-size:23px;color:${rubScanResult.fullScore ? 'var(--success)' : 'var(--primary)'};">${rubScanResult.earned} / ${rubScanResult.maxPts} điểm</strong>
+              </div>
+              <span class="badge ${rubScanResult.fullScore ? 'badge-success' : 'badge-danger'}">
+                ${rubScanResult.fullScore ? '🎉 Ăn trọn điểm biểu điểm!' : `⚠️ Đang bị trừ oan -${rubScanResult.missedPts} điểm`}
+              </span>
+            </div>
+
+            <div class="stack-sm">
+              ${rubScanResult.checks.map((c) => `
+                <div class="${c.hit ? 'rubric-hit' : 'rubric-miss'}">
+                  <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                    <strong>${c.hit ? '✅ Đạt ý' : '❌ Thiếu từ khóa bắt buộc'}: ${global.UI.escapeHTML(c.label)}</strong>
+                    <span class="font-mono-num" style="font-weight:700;">${c.hit ? `+${c.points}đ` : `-${c.points}đ`}</span>
+                  </div>
+                  ${!c.hit ? `<div class="mt-1" style="font-size:12.5px;">💡 <strong>Lưu ý chấm thi:</strong> ${global.UI.escapeHTML(c.penaltyTip)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  global.RubricScannerModule = {
+    prompts: RUBRIC_PROMPTS,
+    scanText: (idx, text) => scanRubric(RUBRIC_PROMPTS[idx] || RUBRIC_PROMPTS[0], text),
+    loadProgress: loadRubProg,
+    open: () => { rubScanResult = null; renderRubricScanner(); },
+    close: closeOv,
+    selectPrompt: (i) => { rubIdx = i; rubText = ''; rubScanResult = null; renderRubricScanner(); },
+    setText: (v) => { rubText = v; },
+    fillSample: () => {
+      const item = RUBRIC_PROMPTS[rubIdx] || RUBRIC_PROMPTS[0];
+      rubText = item.samplePartial;
+      rubScanResult = scanRubric(item, rubText);
+      renderRubricScanner();
+    },
+    scan: () => {
+      const item = RUBRIC_PROMPTS[rubIdx] || RUBRIC_PROMPTS[0];
+      rubScanResult = scanRubric(item, rubText);
+      if (rubScanResult.fullScore) {
+        const prog = loadRubProg();
+        if (!prog.masteredIds.includes(item.id)) {
+          prog.masteredIds.push(item.id);
+          saveRubProg(prog);
+          const s = global.AppState.get();
+          s.coins += 15;
+          global.AppState.logActivity(`Soi Từ Khóa Tự Luận đạt 100%: "${item.title}" (+15 Xu)`);
+          global.AppState.save();
+          global.UI.showToast('🔍 Ăn trọn 100% biểu điểm! +15 Xu', 'reward');
+        }
+      }
+      renderRubricScanner();
+      return rubScanResult;
+    }
+  };
+})(window);
+
+
+/* ============================================================================
+   V12 GUIDE MODULE — HƯỚNG DẪN NHANH 4 BƯỚC CHO NGƯỜI MỚI (100% OFFLINE)
+============================================================================ */
+(function (global) {
+  const GUIDE_SEEN_KEY = 'hoctapmienphi_guide_seen_v1';
+  let stepIdx = 0;
+  let viewAllMode = false;
+
+  const STEPS = [
+    {
+      badge: 'Bước 1 / 4 • Làm quen',
+      title: '👋 Chào mừng đến với HocTapMienPhi',
+      lead: 'Nền tảng ôn thi THPT (Lớp 10–12) miễn phí 100%, dùng được cả khi mất mạng và lưu tiến độ ngay trên máy của bạn.',
+      items: [
+        { ico: 'Aa', title: 'Phóng to / thu nhỏ chữ ngay lập tức', desc: 'Nhấn nút Aa / A+ ở góc trên bên phải để phóng chữ lên 112% hoặc 122% cho dễ đọc trên điện thoại.' },
+        { ico: '🟩', title: '3 giao diện bảo vệ mắt', desc: 'Nhấn nút 🌙 / 🟩 / ☀️ ở góc trên để chuyển giữa Sáng giấy vở, Bảng xanh lớp học (dấu ấn riêng) và Tối ôn thi.' },
+        { ico: '❓', title: 'Mở lại hướng dẫn bất cứ lúc nào', desc: 'Quên cách dùng tính năng nào? Chỉ cần nhấn nút ❓ trên thanh trên cùng.' }
+      ]
+    },
+    {
+      badge: 'Bước 2 / 4 • 6 Tab chính',
+      title: '🧭 6 Khu vực học tập cốt lõi ở thanh điều hướng',
+      lead: 'Mọi nhu cầu học cơ bản hằng ngày đều nằm gọn trong 6 tab dưới đáy màn hình (hoặc cột trái trên máy tính):',
+      items: [
+        { ico: '📚', title: 'SGK (33 bộ sách • 11 môn)', desc: 'Xem tóm tắt bài học, công thức trọng tâm và lỗi hay sai theo chương trình GDPT 2018.' },
+        { ico: '✨', title: 'Gia sư AI', desc: 'Gõ câu hỏi hoặc bài tập để AI giải thích từng bước, có chọn lớp 10–12 và chế độ trả lời.' },
+        { ico: '🧪', title: 'Lab STEM', desc: 'Thí nghiệm ảo Hóa học, Vật lí, Sinh học, Hệ Mặt Trời và Bảng tuần hoàn 118 nguyên tố.' },
+        { ico: '📝', title: 'Luyện tập & 📕 Sổ lỗi sai', desc: 'Làm đề trắc nghiệm / Đúng-Sai / Điền số; câu làm sai tự động lưu vào Sổ lỗi sai để nhắc ôn lại sau 1 → 3 → 7 ngày.' },
+        { ico: '🌱', title: 'Vườn Cây Tri Thức', desc: 'Học bài và làm đề để nhận Xu + nước tưới cây, giữ chuỗi ngày học không bị đứt.' }
+      ]
+    },
+    {
+      badge: 'Bước 3 / 4 • 7 Công cụ Độc quyền',
+      title: '✨ Khi nào nên dùng 7 Công cụ Độc quyền ở Trang chủ?',
+      lead: 'Chọn đúng công cụ theo tình huống bạn đang gặp — mỗi công cụ chỉ cần 1 chạm để mở:',
+      items: [
+        { ico: '⚡', title: 'Sắp kiểm tra trong 10 phút? → Kén Cấp Cứu', desc: 'Rút gọn công thức + top bẫy hay sai + 5 câu bắn nhanh ngay trước giờ vào lớp.', actionLabel: 'Thử Kén Cấp Cứu', action: "GuideModule.launch('cram')" },
+        { ico: '🦴', title: 'Mất gốc, đọc bài Lớp 12 không hiểu? → X-Quang Mất Gốc', desc: 'Soi ngược chuỗi Domino Lớp 10 → 11 → 12 để tìm đúng mắt xích bạn đang hổng.', actionLabel: 'Thử X-Quang', action: "GuideModule.launch('domino')" },
+        { ico: '🎓', title: 'Học trước quên sau? → Đổi vai làm Thầy', desc: 'Đóng vai giáo viên bắt lỗi lời giải sai kinh điển của Học trò AI để nhớ sâu gấp 3 lần.', actionLabel: 'Thử làm Thầy', action: "GuideModule.launch('feynman')" },
+        { ico: '🔍', title: 'Hay bị trừ điểm oan bài tự luận? → Soi Từ Khóa', desc: 'Gõ bài làm ngắn để web tô xanh ý ăn điểm và tô đỏ đúng từ khóa bắt buộc đang thiếu.', actionLabel: 'Thử Soi Tự Luận', action: "GuideModule.launch('rubric')" },
+        { ico: '🎯', title: 'Ôn thi Học kỳ / Đại học? → La bàn + Lịch Ôn Thi + Soi Thời Gian', desc: 'Đặt mục tiêu khối thi (A00, D01...) → tự chia lịch từng ngày (có nút Dời lịch 1 ngày khi bận) → luyện đề có Bản đồ nhiệt tốc độ.', actionLabel: 'Mở La bàn Điểm', action: "GuideModule.launch('goal')" }
+      ]
+    },
+    {
+      badge: 'Bước 4 / 4 • Sẵn sàng học',
+      title: '🔒 Dữ liệu của bạn & Bắt đầu ngay',
+      lead: 'Bạn có thể học ngay ở chế độ Khách hoặc tạo Hồ sơ trên máy (nhấn biểu tượng 👤 ở góc trên).',
+      items: [
+        { ico: '💾', title: 'Lưu cục bộ & Sao lưu an toàn', desc: 'Tiến độ, Sổ lỗi sai và Lịch ôn thi được lưu ngay trong trình duyệt. Bạn có thể xuất file sao lưu (.json) trong mục Hồ sơ 👤 nếu muốn chuyển sang máy khác.' },
+        { ico: '📲', title: 'Cài thành ứng dụng về màn hình chính', desc: 'Nhấn nút "📲 Cài app" (khi trình duyệt hỗ trợ) để mở nhanh như app thật và học kể cả khi không có Wi-Fi.' }
+      ]
+    }
+  ];
+
+  function markSeen() {
+    try { localStorage.setItem(GUIDE_SEEN_KEY, '1'); } catch (_) {}
+  }
+  function isSeen() {
+    try { return localStorage.getItem(GUIDE_SEEN_KEY) === '1'; } catch (_) { return false; }
+  }
+
+  function renderStepCard(st) {
+    return `
+      <article class="ed-card mb-3">
+        <span class="badge badge-teal">${st.badge}</span>
+        <h3 class="font-editorial" style="margin:6px 0 6px;font-size:19px;">${st.title}</h3>
+        <p class="muted" style="margin:0 0 12px;font-size:13.5px;line-height:1.5;">${st.lead}</p>
+        <div class="stack-sm">
+          ${st.items.map((it) => `
+            <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--surface-alt);border:1px solid var(--border);">
+              <span style="min-width:34px;height:34px;border-radius:9px;background:var(--primary-soft);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0;">${it.ico}</span>
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:700;font-size:13.5px;line-height:1.3;">${it.title}</div>
+                <div class="muted" style="font-size:12.8px;margin-top:2px;line-height:1.45;">${it.desc}</div>
+                ${it.action ? `<button type="button" class="btn btn-outline btn-xs mt-2" onclick="${it.action}">${it.actionLabel} →</button>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderGuide() {
+    const ov = document.getElementById('unique-feature-overlay');
+    if (!ov) return;
+    ov.classList.remove('hidden');
+
+    const cur = STEPS[stepIdx] || STEPS[0];
+    ov.innerHTML = `
+      <div class="unique-shell">
+        <div class="row-between mb-3" style="gap:8px;flex-wrap:wrap;">
+          <div>
+            <span class="badge badge-amber">📖 Hướng dẫn sử dụng (30 giây)</span>
+            <h2 class="font-editorial" style="margin:4px 0 0;font-size:21px;">Làm chủ HocTapMienPhi</h2>
+          </div>
+          <div class="row-wrap" style="gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="GuideModule.toggleViewAll()">${viewAllMode ? 'Xem từng bước' : 'Xem tất cả 1 trang'}</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="GuideModule.close()">✕ Bỏ qua</button>
+          </div>
+        </div>
+
+        ${!viewAllMode ? `
+          <div style="display:flex;gap:6px;margin-bottom:12px;">
+            ${STEPS.map((_, i) => `
+              <button type="button" aria-label="Bước ${i + 1}" onclick="GuideModule.go(${i})"
+                style="flex:1;height:8px;border:none;border-radius:99px;cursor:pointer;background:${i <= stepIdx ? 'var(--primary)' : 'var(--border)'};"></button>
+            `).join('')}
+          </div>
+          ${renderStepCard(cur)}
+          <div class="row-between mt-3" style="gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" ${stepIdx === 0 ? 'disabled' : ''} onclick="GuideModule.prev()">← Bước trước</button>
+            ${stepIdx < STEPS.length - 1
+              ? `<button type="button" class="btn btn-primary" onclick="GuideModule.next()">Bước tiếp (${stepIdx + 2}/${STEPS.length}) →</button>`
+              : `<div class="row-wrap" style="gap:8px;">
+                  <button type="button" class="btn btn-outline" onclick="GuideModule.launch('goal')">🎯 Đặt mục tiêu khối thi</button>
+                  <button type="button" class="btn btn-primary" onclick="GuideModule.close()">🚀 Bắt đầu học ngay</button>
+                </div>`}
+          </div>
+        ` : `
+          ${STEPS.map(renderStepCard).join('')}
+          <div style="text-align:center;" class="mt-2">
+            <button type="button" class="btn btn-primary" onclick="GuideModule.close()">🚀 Đã hiểu — Bắt đầu học ngay</button>
+          </div>
+        `}
+      </div>
+    `;
+    ov.scrollTop = 0;
+  }
+
+  function closeGuide() {
+    markSeen();
+    const ov = document.getElementById('unique-feature-overlay');
+    if (ov) { ov.classList.add('hidden'); ov.innerHTML = ''; }
+  }
+
+  global.GuideModule = {
+    steps: STEPS,
+    isSeen,
+    open: (startStep = 0) => {
+      stepIdx = Math.max(0, Math.min(STEPS.length - 1, Number(startStep) || 0));
+      viewAllMode = false;
+      renderGuide();
+    },
+    openIfFirstVisit: () => {
+      if (!isSeen()) {
+        stepIdx = 0;
+        viewAllMode = false;
+        renderGuide();
+        return true;
+      }
+      return false;
+    },
+    go: (i) => { stepIdx = Math.max(0, Math.min(STEPS.length - 1, i)); renderGuide(); },
+    next: () => { if (stepIdx < STEPS.length - 1) { stepIdx++; renderGuide(); } },
+    prev: () => { if (stepIdx > 0) { stepIdx--; renderGuide(); } },
+    toggleViewAll: () => { viewAllMode = !viewAllMode; renderGuide(); },
+    launch: (target) => {
+      closeGuide();
+      if (target === 'cram' && global.CramModule) global.CramModule.open();
+      else if (target === 'domino' && global.DominoModule) global.DominoModule.open();
+      else if (target === 'feynman' && global.FeynmanModule) global.FeynmanModule.open();
+      else if (target === 'rubric' && global.RubricScannerModule) global.RubricScannerModule.open();
+      else if (target === 'goal' && global.GoalCompassModule) global.GoalCompassModule.open();
+    },
+    close: closeGuide
+  };
+})(window);
+
   function init() {
     global.AppState.updateChrome();
     global.UI.updateOfflineBanner();
@@ -7992,8 +10213,25 @@ canvas.sim-canvas {
 
     document.getElementById('theme-toggle-btn')?.addEventListener('click', () => {
       const s = global.AppState.get();
-      s.theme = s.theme === 'dark' ? 'light' : 'dark';
+      const order = ['light', 'chalkboard', 'dark'];
+      const curIdx = order.indexOf(s.theme);
+      s.theme = order[(curIdx + 1) % order.length];
       global.AppState.save();
+      const labels = {
+        light: '☀️ Sáng giấy vở',
+        chalkboard: '🟩 Bảng xanh lớp học (dấu ấn HocTapMienPhi)',
+        dark: '🌙 Tối ôn thi'
+      };
+      global.UI.showToast(`Đã chuyển giao diện: ${labels[s.theme]}`, 'info');
+    });
+
+    document.getElementById('font-scale-btn')?.addEventListener('click', () => {
+      const s = global.AppState.get();
+      const scales = [1, 1.12, 1.22, 0.95];
+      const idx = scales.indexOf(Number(s.fontScale || 1));
+      s.fontScale = scales[(idx + 1) % scales.length];
+      global.AppState.save();
+      global.UI.showToast(`Cỡ chữ: ${Math.round(s.fontScale * 100)}%`, 'info');
     });
 
     document.getElementById('sidebar-account-btn')?.addEventListener('click', () => global.AuthModule.open());
@@ -8004,8 +10242,15 @@ canvas.sim-canvas {
 
     setupPWA();
 
+    document.getElementById('guide-open-btn')?.addEventListener('click', () => {
+      if (global.GuideModule) global.GuideModule.open(0);
+    });
+
     const initialHash = window.location.hash.replace('#', '');
     navigate(TITLES[initialHash] ? initialHash : 'home');
+
+    // Tự động hiện hướng dẫn nhanh 1 lần duy nhất cho người mới vào lần đầu
+    if (global.GuideModule) global.GuideModule.openIfFirstVisit();
   }
 
   global.AppRouter = { navigate, refresh };
