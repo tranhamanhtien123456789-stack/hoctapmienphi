@@ -244,6 +244,85 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   background: var(--success-soft);
 }
 
+/* V13: Cải tổ trực quan Phòng Lab STEM cho điện thoại & máy tính */
+.lab-subtabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+.lab-subtabs > button { flex-shrink: 0; }
+@media (max-width: 860px) {
+  .lab-split {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    gap: 12px !important;
+  }
+  .lab-safety-bar {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+}
+.qlab-stage {
+  background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+  color: #F8FAFC;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #334155;
+}
+.qlab-beaker-wrap {
+  position: relative;
+  width: 150px;
+  height: 175px;
+  margin: 4px auto 8px;
+  border: 3px solid rgba(226, 232, 240, 0.78);
+  border-top: none;
+  border-radius: 0 0 24px 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+.qlab-liquid {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 62%;
+  transition: background-color 0.6s ease;
+}
+.qlab-precip {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 18px;
+  border-radius: 0 0 20px 20px;
+  transition: opacity 0.6s ease, background-color 0.6s ease;
+}
+@keyframes qlabBubble {
+  0% { transform: translateY(0) scale(0.8); opacity: 0.9; }
+  100% { transform: translateY(-95px) scale(1.25); opacity: 0; }
+}
+.qlab-bubble {
+  position: absolute;
+  bottom: 18px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  animation: qlabBubble 1.35s infinite ease-in;
+}
+.punnett-tbl {
+  width: 100%;
+  max-width: 320px;
+  margin: 8px auto;
+  border-collapse: collapse;
+  text-align: center;
+  font-weight: 700;
+}
+.punnett-tbl th, .punnett-tbl td {
+  border: 1.5px solid #475569;
+  padding: 10px 8px;
+  font-size: 14px;
+}
+.punnett-tbl th { background: rgba(20, 184, 166, 0.22); color: #5EEAD4; }
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 body {
@@ -2570,7 +2649,7 @@ canvas.sim-canvas {
         <section class="ed-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
           <div>
             <div class="row-wrap mb-2">
-              <span class="badge badge-teal">GDPT 2018 • ${sgkBookCount} bộ SGK (${sgkSubjCount} môn)</span>
+              <span class="badge badge-teal">SGK Thống nhất 2026–2027 (Kết nối tri thức) • ${sgkBookCount} bộ (${sgkSubjCount} môn)</span>
               ${user ? `<span class="badge badge-success">Lớp ${user.grade} • Hồ sơ trên máy</span>` : `<span class="badge badge-slate">Chế độ Khách (lưu cục bộ)</span>`}
             </div>
             <h2 class="font-editorial" style="margin:4px 0 6px;font-size:24px;">${greeting}</h2>
@@ -4484,7 +4563,7 @@ canvas.sim-canvas {
 })(window);
 
 (function (global) {
-  let activeTab = 'chem'; // chem | phys | bio | math | tech | report
+  let activeTab = 'quick'; // chem | phys | bio | math | tech | report
   let chemSubTab = 'bench'; // bench | library | chemicals | ptable | molar
   let physSubTab = 'proj'; // proj | newton | pendulum | sound | optics | emheat
   let bioSubTab = 'microscope'; // microscope | photo | resp | mitosis | genetics | eco
@@ -5138,6 +5217,7 @@ canvas.sim-canvas {
 
   function stopAnimations() {
     if (global.LabSimV7 && typeof global.LabSimV7.stop === 'function') global.LabSimV7.stop();
+    if (global.QuickLabV13 && typeof global.QuickLabV13.stop === 'function') global.QuickLabV13.stop();
     if (pendRaf) { cancelAnimationFrame(pendRaf); pendRaf = null; }
     if (sortTimer) { clearInterval(sortTimer); sortTimer = null; }
   }
@@ -5160,6 +5240,7 @@ canvas.sim-canvas {
           <h1 class="font-editorial" style="font-size:1.55rem;font-weight:700;margin-top:4px;">STEM Virtual Lab Pro</h1>
         </div>
         <div class="row-wrap">
+          <button class="tab-pill ${activeTab === 'quick' ? 'active' : ''}" onclick="LabModule.setTab('quick')">🔬 Trực quan 1 chạm</button>
           <button class="tab-pill ${activeTab === 'chem' ? 'active' : ''}" onclick="LabModule.setTab('chem')">🧪 Hóa học</button>
           <button class="tab-pill ${activeTab === 'phys' ? 'active' : ''}" onclick="LabModule.setTab('phys')">⚡ Vật lí</button>
           <button class="tab-pill ${activeTab === 'bio' ? 'active' : ''}" onclick="LabModule.setTab('bio')">🧬 Sinh học</button>
@@ -5201,7 +5282,8 @@ canvas.sim-canvas {
       <div id="lab-ai-dock" class="no-print"></div>
     `;
 
-    if (activeTab === 'chem') renderChemLab();
+    if (activeTab === 'quick') { if (global.QuickLabV13) global.QuickLabV13.render(document.getElementById('lab-body')); }
+    else if (activeTab === 'chem') renderChemLab();
     else if (activeTab === 'phys') renderPhysLab();
     else if (activeTab === 'bio') renderBioLab();
     else if (activeTab === 'math') renderMathLab();
@@ -8548,6 +8630,198 @@ canvas.sim-canvas {
       ],
       correctIdx: 0,
       teacherKey: 'Dãy Bạch Mã (khoảng vĩ tuyến 16°B) là ranh giới tự nhiên quan trọng: gió mùa Đông Bắc bị suy yếu mạnh khi vượt qua đây, nên miền Nam có khí hậu cận xích đạo nóng quanh năm (2 mùa mưa – khô).'
+    }    ,
+    {
+      id: 'feyn-m10-2', subject: 'math', subjLabel: 'Toán 10', grade: 10,
+      title: 'Phủ định mệnh đề chứa lượng từ ∀',
+      studentWork: 'Phủ định của mệnh đề "∀x ∈ ℝ, x² ≥ 0" là "∀x ∈ ℝ, x² < 0" vì em chỉ cần đổi dấu ≥ thành < ạ!',
+      choices: [
+        'Khi phủ định mệnh đề chứa ∀ phải đổi ∀ thành ∃, tức là "∃x ∈ ℝ, x² < 0".',
+        'Phủ định của dấu ≥ phải là dấu ≤.',
+        'Mệnh đề chứa ∀ không thể phủ định.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Quy tắc phủ định lượng từ: ¬(∀x, P(x)) ≡ ∃x, ¬P(x). Phải đổi đồng thời ∀ thành ∃ và đảo tính chất P(x) thành ¬P(x).'
+    },
+    {
+      id: 'feyn-m10-3', subject: 'math', subjLabel: 'Toán 10', grade: 10,
+      title: 'Tích vô hướng hai vectơ vuông góc',
+      studentWork: 'Hai vectơ a và b khác 0 vuông góc với nhau thì cos(90°) = 1 nên tích vô hướng a·b = |a|·|b| ạ!',
+      choices: [
+        'cos(90°) = 0 nên hai vectơ vuông góc có tích vô hướng a·b = 0.',
+        'Hai vectơ vuông góc có tích vô hướng bằng -1.',
+        'Tích vô hướng chỉ tồn tại khi hai vectơ cùng phương.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Hai vectơ vuông góc tạo góc 90°, mà cos(90°) = 0 nên a ⊥ b ⇔ a·b = 0.'
+    },
+    {
+      id: 'feyn-p10-2', subject: 'phys', subjLabel: 'Vật lí 10', grade: 10,
+      title: 'Rơi tự do giữa hòn đá nặng và viên bi nhẹ',
+      studentWork: 'Thả rơi tự do hòn đá 2 kg và viên bi 0,1 kg từ cùng độ cao trong chân không, hòn đá nặng hơn gấp 20 lần nên sẽ rơi xuống đất nhanh gấp 20 lần ạ!',
+      choices: [
+        'Trong chân không mọi vật rơi tự do với cùng gia tốc g ≈ 9,8 m/s² nên chạm đất cùng lúc, không phụ thuộc khối lượng.',
+        'Viên bi nhẹ hơn nên rơi nhanh hơn.',
+        'Hòn đá rơi nhanh gấp 2 lần viên bi.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Gia tốc rơi tự do g không phụ thuộc khối lượng vật. Khi bỏ qua sức cản không khí, thời gian rơi t = √(2h/g) là như nhau.'
+    },
+    {
+      id: 'feyn-c10-2', subject: 'chem', subjLabel: 'Hóa học 10', grade: 10,
+      title: 'Số hiệu nguyên tử và số neutron',
+      studentWork: 'Nguyên tử Natri có ký hiệu ²³₁₁Na. Em thấy số khối A = 23 và Z = 11 nên kết luận hạt nhân có 23 hạt neutron ạ!',
+      choices: [
+        'Số khối A = Z + N ⇒ số neutron N = 23 - 11 = 12 hạt (không phải 23).',
+        'Số neutron luôn bằng số proton là 11 hạt.',
+        'Số 23 là số electron ở lớp vỏ.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Số khối A = Z (số proton) + N (số neutron). Do đó N = A - Z = 23 - 11 = 12 hạt neutron.'
+    },
+    {
+      id: 'feyn-b10-1', subject: 'bio', subjLabel: 'Sinh học 10', grade: 10,
+      title: 'Tế bào nhân sơ có màng nhân không?',
+      studentWork: 'Tế bào vi khuẩn (nhân sơ) cũng có nhân hoàn chỉnh bọc bởi màng nhân kép giống tế bào người, chỉ khác là kích thước nhỏ hơn thôi ạ!',
+      choices: [
+        'Tế bào nhân sơ CHƯA có màng nhân bao bọc vật chất di truyền (chỉ có vùng nhân chứa ADN vòng trần).',
+        'Tế bào nhân sơ không có ADN.',
+        'Tế bào nhân sơ không có ribôxôm.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Đặc điểm phân biệt cốt lõi: tế bào nhân sơ (vi khuẩn) chưa có màng nhân và chưa có các bào quan có màng bao bọc.'
+    },
+    {
+      id: 'feyn-h10-1', subject: 'hist', subjLabel: 'Lịch sử 10', grade: 10,
+      title: 'Phân biệt sử liệu gốc và sử liệu thứ cấp',
+      studentWork: 'Sách giáo khoa Lịch sử 10 xuất bản năm 2026 là sử liệu gốc về thời nhà Trần vì sách ghi chép rất chính xác ạ!',
+      choices: [
+        'Sách giáo khoa là sử liệu thứ cấp (được biên soạn lại); sử liệu gốc phải là hiện vật/văn bản ra đời trực tiếp cùng thời kỳ lịch sử đó.',
+        'Mọi cuốn sách in đều là sử liệu gốc.',
+        'Sử liệu gốc chỉ có thể là tranh ảnh.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Sử liệu gốc (sơ cấp) là nguồn thông tin trực tiếp từ thời điểm sự kiện diễn ra (bia đá, sắc phong, hiện vật, hồi ký nhân chứng).'
+    },
+    {
+      id: 'feyn-m11-2', subject: 'math', subjLabel: 'Toán 11', grade: 11,
+      title: 'Đạo hàm của hàm hợp sin(2x)',
+      studentWork: 'Vì đạo hàm của sin(x) là cos(x) nên em tính đạo hàm của y = sin(2x) là y\' = cos(2x) ạ!',
+      choices: [
+        'Quên nhân thêm u\' = (2x)\' = 2; kết quả đúng phải là y\' = 2·cos(2x).',
+        'Đạo hàm của sin(2x) phải là -cos(2x).',
+        'Đạo hàm của sin(2x) là cos(2).'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Công thức đạo hàm hàm hợp: [sin(u)]\' = u\'·cos(u). Với u = 2x thì u\' = 2 nên [sin(2x)]\' = 2cos(2x).'
+    },
+    {
+      id: 'feyn-m11-3', subject: 'math', subjLabel: 'Toán 11', grade: 11,
+      title: 'Giới hạn dạng vô định 0/0',
+      studentWork: 'Tính lim(x→2) (x² - 4)/(x - 2): Em thay x = 2 vào được 0/0, mà số nào chia cho chính nó cũng bằng 1 nên giới hạn bằng 1 ạ!',
+      choices: [
+        '0/0 là dạng vô định, KHÔNG bằng 1! Phải rút gọn (x - 2)(x + 2)/(x - 2) = x + 2 rồi thay x = 2 được kết quả là 4.',
+        '0/0 luôn bằng 0.',
+        'Giới hạn này tiến tới +∞.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Gặp dạng vô định 0/0 phải phân tích đa thức thành nhân tử để khử nhân tử chung (x - 2): lim(x→2)(x + 2) = 4.'
+    },
+    {
+      id: 'feyn-p11-2', subject: 'phys', subjLabel: 'Vật lí 11', grade: 11,
+      title: 'Độ lớn lực điện Coulomb khi tăng khoảng cách gấp đôi',
+      studentWork: 'Nếu giữ nguyên hai điện tích và tăng khoảng cách r lên gấp 2 lần thì lực tương tác tĩnh điện F giảm đi 2 lần ạ!',
+      choices: [
+        'Lực Coulomb tỉ lệ nghịch với BÌNH PHƯƠNG khoảng cách (F ~ 1/r²), nên tăng r gấp 2 thì F giảm 4 lần.',
+        'Tăng khoảng cách gấp 2 thì lực điện tăng gấp 4 lần.',
+        'Lực điện không phụ thuộc khoảng cách.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Theo định luật Coulomb F = k|q₁q₂|/(εr²): r tăng 2 lần ⇒ r² tăng 4 lần ⇒ F giảm 4 lần.'
+    },
+    {
+      id: 'feyn-p11-3', subject: 'phys', subjLabel: 'Vật lí 11', grade: 11,
+      title: 'Sóng cơ truyền trong chân không',
+      studentWork: 'Cũng giống như ánh sáng Mặt Trời truyền qua khoảng không vũ trụ, sóng âm thanh (sóng cơ) cũng truyền rất nhanh trong chân không ạ!',
+      choices: [
+        'Sóng cơ KHÔNG truyền được trong chân không vì cần môi trường vật chất đàn hồi (rắn, lỏng, khí).',
+        'Sóng cơ chỉ truyền trong chất khí.',
+        'Sóng âm truyền nhanh nhất trong chân không.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Chỉ sóng điện từ (ánh sáng, sóng vô tuyến...) mới truyền được trong chân không. Sóng cơ bắt buộc cần môi trường vật chất.'
+    },
+    {
+      id: 'feyn-c11-2', subject: 'chem', subjLabel: 'Hóa học 11', grade: 11,
+      title: 'Khí Nitơ (N₂) hoạt động hóa học mạnh ở nhiệt độ thường',
+      studentWork: 'Vì Nitơ có độ âm điện lớn nên ở nhiệt độ thường khí N₂ rất dễ phản ứng mạnh với hầu hết các chất ạ!',
+      choices: [
+        'Phân tử N₂ có liên kết ba N≡N rất bền (năng lượng liên kết 945 kJ/mol) nên khá trơ ở nhiệt độ thường.',
+        'Phân tử N₂ có liên kết đơn nên rất dễ đứt.',
+        'N₂ là khí hiếm thuộc nhóm VIIIA.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Liên kết ba N≡N cực bền làm khí N₂ rất trơ về mặt hóa học ở nhiệt độ thường (chỉ hoạt động hơn ở nhiệt độ cao hoặc có xúc tác).'
+    },
+    {
+      id: 'feyn-t11-1', subject: 'tin', subjLabel: 'Tin học 11', grade: 11,
+      title: 'Khóa chính (Primary Key) trong Cơ sở dữ liệu',
+      studentWork: 'Trong bảng HọcSinh, em chọn cột "Họ và tên" làm Khóa chính vì bạn nào cũng có họ tên ạ!',
+      choices: [
+        'Khóa chính phải có giá trị DUY NHẤT (không trùng lặp) và không rỗng; hai học sinh có thể trùng tên nên phải dùng "Mã học sinh".',
+        'Khóa chính cho phép nhiều dòng trùng nhau.',
+        'Bảng dữ liệu không cần khóa chính.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Khóa chính (Primary Key) dùng để định danh duy nhất mỗi bản ghi: bắt buộc không trùng lặp và không được để NULL.'
+    },
+    {
+      id: 'feyn-g11-1', subject: 'geo', subjLabel: 'Địa lí 11', grade: 11,
+      title: 'Cơ cấu kinh tế của các nước phát triển',
+      studentWork: 'Các nước phát triển như Mỹ, Nhật Bản có ngành nông nghiệp hiện đại nhất nên nông nghiệp chiếm tỉ trọng lớn nhất (>50%) trong GDP của họ ạ!',
+      choices: [
+        'Ở các nước phát triển, khu vực DỊCH VỤ chiếm tỉ trọng cao nhất (thường >70% GDP), còn nông nghiệp chỉ chiếm tỉ trọng rất nhỏ (<2%).',
+        'Công nghiệp chiếm 90% GDP ở Mỹ và Nhật Bản.',
+        'Các nước phát triển không có ngành nông nghiệp.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Dù năng suất nông nghiệp rất cao nhưng tỉ trọng nông nghiệp trong GDP các nước phát triển rất thấp; dịch vụ mới là khu vực chiếm ưu thế tuyệt đối.'
+    },
+    {
+      id: 'feyn-m12-2', subject: 'math', subjLabel: 'Toán 12', grade: 12,
+      title: 'Nguyên hàm của 1/x quên dấu giá trị tuyệt đối',
+      studentWork: 'Em thuộc bảng nguyên hàm: ∫(1/x)dx = ln(x) + C với mọi x ≠ 0 ạ!',
+      choices: [
+        'Phải có dấu giá trị tuyệt đối: ∫(1/x)dx = ln|x| + C vì khi x < 0 thì ln(x) không xác định.',
+        'Nguyên hàm của 1/x là -1/x² + C.',
+        'Nguyên hàm của 1/x là eˣ + C.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Với x ≠ 0 (có thể âm), công thức chuẩn bắt buộc có giá trị tuyệt đối: ∫(1/x)dx = ln|x| + C.'
+    },
+    {
+      id: 'feyn-p12-2', subject: 'phys', subjLabel: 'Vật lí 12', grade: 12,
+      title: 'Nhiệt độ tuyệt đối Kelvin và độ C',
+      studentWork: 'Để đổi nhiệt độ từ độ C sang Kelvin (K), em lấy t(°C) trừ đi 273 nên 27 °C bằng -246 K ạ!',
+      choices: [
+        'Phải CỘNG 273: T(K) = t(°C) + 273, nên 27 °C = 300 K (nhiệt độ Kelvin không bao giờ âm).',
+        'Nhân t(°C) với 273.',
+        '27 °C bằng đúng 27 K.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Công thức chuẩn: T(K) = t(°C) + 273 (hoặc +273,15). Độ không tuyệt đối 0 K = -273,15 °C là giới hạn thấp nhất.'
+    },
+    {
+      id: 'feyn-c12-2', subject: 'chem', subjLabel: 'Hóa học 12', grade: 12,
+      title: 'Anilin (C₆H₅NH₂) làm đổi màu quỳ tím',
+      studentWork: 'Vì Anilin là một amin có tính bazơ nên khi nhỏ dung dịch anilin vào giấy quỳ tím, giấy quỳ sẽ chuyển sang màu xanh đậm ạ!',
+      choices: [
+        'Anilin có tính bazơ rất yếu (do ảnh hưởng hút electron của vòng benzen) nên KHÔNG làm đổi màu quỳ tím.',
+        'Anilin làm quỳ tím chuyển sang màu đỏ.',
+        'Anilin là một axit mạnh.'
+      ],
+      correctIdx: 0,
+      teacherKey: 'Các amin béo (như metylamin, đimetylamin) làm xanh quỳ tím, nhưng ANILIN (C₆H₅NH₂) có tính bazơ quá yếu nên KHÔNG làm đổi màu quỳ tím!'
     }
   ];
 
@@ -8564,13 +8838,18 @@ canvas.sim-canvas {
   }
 
   let feynFilter = 'all';
+  let feynGrade = 'all';
   let feynIdx = 0;
   let feynPicked = null;
   let feynNote = '';
   let feynGraded = false;
 
   function getFilteredFeyn() {
-    return feynFilter === 'all' ? FEYNMAN_CASES : FEYNMAN_CASES.filter((c) => c.subject === feynFilter);
+    const out = FEYNMAN_CASES.filter((c) =>
+      (feynFilter === 'all' || c.subject === feynFilter) &&
+      (feynGrade === 'all' || Number(c.grade) === Number(feynGrade))
+    );
+    return out.length ? out : FEYNMAN_CASES;
   }
 
   function getTeacherRank(xp) {
@@ -8591,9 +8870,10 @@ canvas.sim-canvas {
     const alreadySolved = prog.solvedIds.includes(item.id);
 
     const subjTabs = [
-      ['all', 'Tất cả (14)'], ['math', 'Toán'], ['phys', 'Vật lí'], ['chem', 'Hóa'],
+      ['all', `Tất cả (${FEYNMAN_CASES.length})`], ['math', 'Toán'], ['phys', 'Vật lí'], ['chem', 'Hóa'],
       ['bio', 'Sinh'], ['tin', 'Tin'], ['hist', 'Sử'], ['geo', 'Địa']
     ];
+    const gradeTabs = [['all', 'Cả 3 lớp'], [10, 'Lớp 10'], [11, 'Lớp 11'], [12, 'Lớp 12']];
 
     ov.innerHTML = `
       <div class="unique-shell">
@@ -8608,6 +8888,11 @@ canvas.sim-canvas {
           <button type="button" class="btn btn-outline btn-sm" onclick="FeynmanModule.close()">✕ Đóng</button>
         </div>
 
+        <div class="row-wrap mb-2" style="gap:6px;">
+          ${gradeTabs.map(([g, lbl]) => `
+            <button type="button" class="btn ${String(feynGrade) === String(g) ? 'btn-primary' : 'btn-outline'} btn-xs" onclick="FeynmanModule.setGrade('${g}')">${lbl}</button>
+          `).join('')}
+        </div>
         <div class="row-wrap mb-3" style="gap:6px;">
           ${subjTabs.map(([k, lbl]) => `
             <button type="button" class="btn ${feynFilter === k ? 'btn-primary' : 'btn-outline'} btn-xs" onclick="FeynmanModule.setFilter('${k}')">${lbl}</button>
@@ -8675,6 +8960,7 @@ canvas.sim-canvas {
     open: () => { feynPicked = null; feynNote = ''; feynGraded = false; renderFeynman(); },
     close: closeUniqueOverlay,
     setFilter: (f) => { feynFilter = f; feynIdx = 0; feynPicked = null; feynNote = ''; feynGraded = false; renderFeynman(); },
+    setGrade: (g) => { feynGrade = g === 'all' ? 'all' : Number(g); feynIdx = 0; feynPicked = null; feynNote = ''; feynGraded = false; renderFeynman(); },
     pick: (ci) => { feynPicked = ci; renderFeynman(); },
     setNote: (v) => { feynNote = v; },
     grade: () => {
@@ -8914,6 +9200,46 @@ canvas.sim-canvas {
           opts: ['3 trội : 1 lặn', '1 trội : 1 lặn', '100% trội'], ans: 0
         }
       ]
+    }    ,
+    {
+      id: 'dom-math-log', subject: 'math', subjLabel: 'Toán học',
+      title: 'Hàm số Mũ & Logarit (Lớp 11–12)',
+      symptom: 'Hay quên điều kiện logarit hoặc nhầm chiều bất phương trình khi cơ số 0 < a < 1.',
+      links: [
+        { id: 'd-m4-10', grade: 10, topic: 'Bất phương trình & Dấu nhị thức', takeaway: 'Đổi chiều dấu bất phương trình khi nhân/chia số âm.', q: 'Nghiệm của -x + 3 > 0 là:', opts: ['x < 3', 'x > 3', 'x > -3'], ans: 0 },
+        { id: 'd-m4-11', grade: 11, topic: 'Định nghĩa & Tính chất Logarit', takeaway: 'log_a(b) xác định khi a > 0, a ≠ 1 và b > 0; log_a(b) = c ⇔ b = aᶜ.', q: 'Điều kiện xác định của log₂(x - 3) là:', opts: ['x > 3', 'x ≥ 3', 'x ≠ 3'], ans: 0 },
+        { id: 'd-m4-12', grade: 12, topic: 'Bất phương trình Mũ – Logarit', takeaway: 'Cơ số a > 1: giữ nguyên chiều; cơ số 0 < a < 1: ĐỔI CHIỀU.', q: 'Bất phương trình (0,5)ˣ > (0,5)² tương đương với:', opts: ['x < 2', 'x > 2', 'x = 2'], ans: 0 }
+      ]
+    },
+    {
+      id: 'dom-phys-nhiet', subject: 'phys', subjLabel: 'Vật lí',
+      title: 'Vật lí Nhiệt & Khí lí tưởng (Lớp 12 Kết nối tri thức)',
+      symptom: 'Nhầm đơn vị độ C sang Kelvin và công thức phương trình trạng thái khí.',
+      links: [
+        { id: 'd-p3-10', grade: 10, topic: 'Áp suất & Công cơ học', takeaway: 'Áp suất p = F/S (đơn vị Pa = N/m²); 1 atm ≈ 1,013·10⁵ Pa.', q: 'Đơn vị chuẩn SI của áp suất là:', opts: ['Pa (Pascal)', 'J (Joule)', 'W (Watt)'], ans: 0 },
+        { id: 'd-p3-11', grade: 11, topic: 'Động năng phân tử & Nội năng', takeaway: 'Nhiệt độ càng cao thì các phân tử chuyển động hỗn loạn càng nhanh.', q: 'Khi tăng nhiệt độ của khối khí thì động năng trung bình của phân tử:', opts: ['Tăng lên', 'Giảm đi', 'Không đổi'], ans: 0 },
+        { id: 'd-p3-12', grade: 12, topic: 'Thang Kelvin & Phương trình khí lí tưởng', takeaway: 'T(K) = t(°C) + 273; pV/T = hằng số (pV = nRT).', q: 'Nhiệt độ 27 °C tương ứng với bao nhiêu Kelvin (K)?', opts: ['300 K', '246 K', '273 K'], ans: 0 }
+      ]
+    },
+    {
+      id: 'dom-eng-grammar', subject: 'eng', subjLabel: 'Tiếng Anh',
+      title: 'Rút gọn Mệnh đề & Câu Bị động (Global Success 10–12)',
+      symptom: 'Hay chọn nhầm V-ing và V3/ed trong đề đọc hiểu & điền khuyết THPT.',
+      links: [
+        { id: 'd-e1-10', grade: 10, topic: 'Câu Bị động (Passive Voice)', takeaway: 'Công thức cốt lõi: be + V3/ed (chia "be" theo đúng thì của câu).', q: 'Điền đúng: "This bridge ___ in 2020."', opts: ['was built', 'built', 'is building'], ans: 0 },
+        { id: 'd-e1-11', grade: 11, topic: 'Rút gọn Mệnh đề phân từ (Participle Clauses)', takeaway: 'Chủ động dùng V-ing; Bị động dùng V3/ed.', q: '"___ by a famous architect, the house looks stunning."', opts: ['Designed', 'Designing', 'To design'], ans: 0 },
+        { id: 'd-e1-12', grade: 12, topic: 'Thể nhờ vả (Causatives: have/get)', takeaway: 'have + sb + V-inf | get + sb + to-V | have/get + sth + V3/ed.', q: '"I had my laptop ___ yesterday."', opts: ['repaired', 'repair', 'repairing'], ans: 0 }
+      ]
+    },
+    {
+      id: 'dom-tin-algo', subject: 'tin', subjLabel: 'Tin học',
+      title: 'Lập trình Python → CSDL → Mạng & AI (Tin học 10–12)',
+      symptom: 'Lúng túng khi đọc code vòng lặp và truy vấn SQL cơ bản.',
+      links: [
+        { id: 'd-t1-10', grade: 10, topic: 'Vòng lặp & Danh sách (List) trong Python', takeaway: 'Chỉ số List bắt đầu từ 0; range(a, b) chạy từ a đến b - 1.', q: 'Với a = [10, 20, 30], giá trị của a[1] là:', opts: ['20', '10', '30'], ans: 0 },
+        { id: 'd-t1-11', grade: 11, topic: 'Cơ sở dữ liệu & Khóa chính (SQL)', takeaway: 'Khóa chính không trùng lặp, không NULL; SELECT ... FROM ... WHERE ... để truy vấn.', q: 'Lệnh SQL nào dùng để lọc dữ liệu theo điều kiện?', opts: ['WHERE', 'ORDER BY', 'INSERT'], ans: 0 },
+        { id: 'd-t1-12', grade: 12, topic: 'HTML & Mạng máy tính cơ bản', takeaway: 'Thẻ <a> tạo liên kết, <img> chèn ảnh; Router định tuyến gói tin giữa các mạng.', q: 'Trong HTML, thẻ nào dùng để tạo đường dẫn liên kết?', opts: ['<a>', '<p>', '<div>'], ans: 0 }
+      ]
     }
   ];
 
@@ -9034,6 +9360,7 @@ canvas.sim-canvas {
   // 3. CRAM MODULE — KÉN CẤP CỨU 10 PHÚT TRƯỚC GIỜ KIỂM TRA
   // --------------------------------------------------------------------------
   let cramSubject = 'math';
+  let cramGrade = 'all';
   let cramMinutes = 10;
   let cramActive = false;
   let cramStage = 1; // 1: Công thức/Ý chính, 2: Bẫy hay sai, 3: Bắn nhanh 5 câu
@@ -9047,9 +9374,9 @@ canvas.sim-canvas {
     if (cramTimer) { clearInterval(cramTimer); cramTimer = null; }
   }
 
-  function buildCramPack(subject) {
+  function buildCramPack(subject, grade = 'all') {
     const books = (global.EMBEDDED_TEXTBOOKS && Array.isArray(global.EMBEDDED_TEXTBOOKS.books))
-      ? global.EMBEDDED_TEXTBOOKS.books.filter((b) => b.subject === subject)
+      ? global.EMBEDDED_TEXTBOOKS.books.filter((b) => b.subject === subject && (grade === 'all' || Number(b.grade) === Number(grade)))
       : [];
     const formulas = [];
     const mistakes = [];
@@ -9092,7 +9419,7 @@ canvas.sim-canvas {
       });
     }
     const qPool = (global.EMBEDDED_QUESTIONS && Array.isArray(global.EMBEDDED_QUESTIONS.questions))
-      ? global.EMBEDDED_QUESTIONS.questions.filter((q) => q.subject === subject && q.type === 'mcq' && !usedIds.has(q.id))
+      ? global.EMBEDDED_QUESTIONS.questions.filter((q) => q.subject === subject && q.type === 'mcq' && !usedIds.has(q.id) && (grade === 'all' || Number(q.grade) === Number(grade)))
       : [];
     for (const q of qPool) {
       if (drills.length >= 5) break;
@@ -9143,8 +9470,17 @@ canvas.sim-canvas {
               </div>
             </div>
 
+            <div class="mb-3">
+              <div style="font-weight:700;font-size:13px;margin-bottom:6px;">2. Chọn lớp của bạn (lọc đúng công thức &amp; đề lớp đó):</div>
+              <div class="row-wrap" style="gap:6px;">
+                ${[['all', 'Cả 3 lớp'], [10, 'Lớp 10'], [11, 'Lớp 11'], [12, 'Lớp 12']].map(([g, lbl]) => `
+                  <button type="button" class="btn ${String(cramGrade) === String(g) ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="CramModule.setGrade('${g}')">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+
             <div class="mb-4">
-              <div style="font-weight:700;font-size:13px;margin-bottom:6px;">2. Thời gian bạn còn:</div>
+              <div style="font-weight:700;font-size:13px;margin-bottom:6px;">3. Thời gian bạn còn:</div>
               <div class="row-wrap" style="gap:8px;">
                 ${[5, 10, 15].map((m) => `
                   <button type="button" class="btn ${cramMinutes === m ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="CramModule.setMinutes(${m})">⏱️ ${m} phút</button>
@@ -9265,8 +9601,13 @@ canvas.sim-canvas {
   global.CramModule = {
     buildPack: buildCramPack,
     _stopTimer: stopCramTimer,
-    open: (subj) => {
+    open: (subj, grd) => {
       if (subj) cramSubject = subj;
+      if (grd !== undefined) cramGrade = grd;
+      else {
+        const u = global.API ? global.API.getSavedUser() : null;
+        if (u && [10, 11, 12].includes(Number(u.grade))) cramGrade = Number(u.grade);
+      }
       cramActive = false;
       cramFinished = false;
       stopCramTimer();
@@ -9274,10 +9615,11 @@ canvas.sim-canvas {
     },
     close: closeUniqueOverlay,
     setSubject: (s) => { cramSubject = s; renderCram(); },
+    setGrade: (g) => { cramGrade = g === 'all' ? 'all' : Number(g); renderCram(); },
     setMinutes: (m) => { cramMinutes = m; renderCram(); },
     setStage: (st) => { cramStage = st; renderCram(); },
     start: () => {
-      cramData = buildCramPack(cramSubject);
+      cramData = buildCramPack(cramSubject, cramGrade);
       cramDrillAnswers = {};
       cramStage = 1;
       cramActive = true;
@@ -9784,7 +10126,7 @@ canvas.sim-canvas {
   // --------------------------------------------------------------------------
   const RUBRIC_PROMPTS = [
     {
-      id: 'rub-math-1', subject: 'math', subjLabel: 'Toán 11–12',
+      id: 'rub-math-1', subject: 'math', grade: 11, subjLabel: 'Toán 11',
       title: 'Giải phương trình log₂(x - 1) + log₂(x + 1) = 3',
       samplePartial: 'Ta có log2(x^2 - 1) = 3 suy ra x^2 - 1 = 8 nên x^2 = 9, giải ra x = 3 và x = -3.',
       criteria: [
@@ -9795,7 +10137,7 @@ canvas.sim-canvas {
       ]
     },
     {
-      id: 'rub-math-2', subject: 'math', subjLabel: 'Toán 12',
+      id: 'rub-math-2', subject: 'math', grade: 12, subjLabel: 'Toán 12',
       title: 'Tìm cực trị hàm số y = x³ - 3x + 2',
       samplePartial: 'Đạo hàm y\' = 3x^2 - 3. Cho y\' = 0 được x = 1 và x = -1.',
       criteria: [
@@ -9806,7 +10148,7 @@ canvas.sim-canvas {
       ]
     },
     {
-      id: 'rub-phys-1', subject: 'phys', subjLabel: 'Vật lí 10',
+      id: 'rub-phys-1', subject: 'phys', grade: 10, subjLabel: 'Vật lí 10',
       title: 'Giải thích vì sao hành khách ngả về phía trước khi xe phanh gấp',
       samplePartial: 'Khi xe phanh gấp thì người bị đẩy về phía trước do lực phanh.',
       criteria: [
@@ -9816,7 +10158,7 @@ canvas.sim-canvas {
       ]
     },
     {
-      id: 'rub-phys-2', subject: 'phys', subjLabel: 'Vật lí 11',
+      id: 'rub-phys-2', subject: 'phys', grade: 11, subjLabel: 'Vật lí 11',
       title: 'Tính cường độ dòng điện I khi nguồn E = 12 V, r = 1 Ω nối với R = 5 Ω',
       samplePartial: 'I = 12 / (5 + 1) = 2.',
       criteria: [
@@ -9826,7 +10168,7 @@ canvas.sim-canvas {
       ]
     },
     {
-      id: 'rub-chem-1', subject: 'chem', subjLabel: 'Hóa học 12',
+      id: 'rub-chem-1', subject: 'chem', grade: 12, subjLabel: 'Hóa học 12',
       title: 'Viết phương trình phản ứng este hóa giữa CH₃COOH và C₂H₅OH',
       samplePartial: 'CH3COOH + C2H5OH -> CH3COOC2H5 + H2O',
       criteria: [
@@ -9836,7 +10178,7 @@ canvas.sim-canvas {
       ]
     },
     {
-      id: 'rub-chem-2', subject: 'chem', subjLabel: 'Hóa học 10',
+      id: 'rub-chem-2', subject: 'chem', grade: 10, subjLabel: 'Hóa học 10',
       title: 'Xác định chất khử và chất oxi hóa trong phản ứng Zn + 2HCl → ZnCl₂ + H₂',
       samplePartial: 'Zn là chất khử, HCl là chất oxi hóa.',
       criteria: [
@@ -9846,7 +10188,7 @@ canvas.sim-canvas {
       ]
     },
     {
-      id: 'rub-bio-1', subject: 'bio', subjLabel: 'Sinh học 12',
+      id: 'rub-bio-1', subject: 'bio', grade: 12, subjLabel: 'Sinh học 12',
       title: 'Trình bày ý nghĩa sinh học của quá trình nguyên phân',
       samplePartial: 'Nguyên phân giúp tế bào phân chia để cơ thể lớn lên.',
       criteria: [
@@ -9856,7 +10198,7 @@ canvas.sim-canvas {
       ]
     },
     {
-      id: 'rub-lit-1', subject: 'lit', subjLabel: 'Ngữ văn 10–12',
+      id: 'rub-lit-1', subject: 'lit', grade: 10, subjLabel: 'Ngữ văn 10',
       title: 'Nêu tác dụng của biện pháp tu từ điệp ngữ trong một đoạn thơ',
       samplePartial: 'Điệp ngữ giúp nhấn mạnh cảm xúc của tác giả và làm câu thơ hay hơn.',
       criteria: [
@@ -9866,7 +10208,7 @@ canvas.sim-canvas {
       ]
     },
     {
-      id: 'rub-hist-1', subject: 'hist', subjLabel: 'Lịch sử 12',
+      id: 'rub-hist-1', subject: 'hist', grade: 12, subjLabel: 'Lịch sử 12',
       title: 'Nêu ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945',
       samplePartial: 'Cách mạng tháng Tám giúp nước ta giành độc lập và thành lập nước mới.',
       criteria: [
@@ -9876,13 +10218,118 @@ canvas.sim-canvas {
       ]
     },
     {
-      id: 'rub-geo-1', subject: 'geo', subjLabel: 'Địa lí 12',
+      id: 'rub-geo-1', subject: 'geo', grade: 12, subjLabel: 'Địa lí 12',
       title: 'Trình bày ảnh hưởng của biển Đông đến khí hậu Việt Nam',
       samplePartial: 'Biển Đông làm cho nước ta có nhiều mưa và mát mẻ hơn.',
       criteria: [
         { label: 'Tăng độ ẩm của các khối khí qua biển, mang lại lượng mưa lớn và độ ẩm không khí cao (>80%)', points: 0.5, keywords: ['do am', 'mua lon', '80%', 'am uot'], penaltyTip: 'Cần nêu rõ cơ chế tăng độ ẩm và mang lại lượng mưa lớn.' },
         { label: 'Làm giảm tính khắc nghiệt (điều hòa khí hậu): mùa đông bớt lạnh khô, mùa hạ bớt nóng bức', points: 0.25, keywords: ['dieu hoa', 'bot lanh', 'bot nong', 'khac nghiet'], penaltyTip: 'Dùng đúng thuật ngữ "điều hòa khí hậu / giảm tính khắc nghiệt".' },
         { label: 'Tạo nên khí hậu mang đặc tính hải dương điều hòa (tránh hoang mạc hóa như các nước cùng vĩ độ)', points: 0.25, keywords: ['hai duong', 'hoang mac', 'cung vi do'], penaltyTip: 'So sánh với các nước cùng vĩ độ (không bị hoang mạc hóa) là điểm cộng ăn trọn biểu điểm.' }
+      ]
+    }    ,
+    {
+      id: 'rub-m10-1', subject: 'math', grade: 10, subjLabel: 'Toán 10',
+      title: 'Giải bất phương trình bậc hai x² - 5x + 6 ≤ 0',
+      samplePartial: 'Giải x^2 - 5x + 6 = 0 được x = 2 và x = 3.',
+      criteria: [
+        { label: 'Tìm đúng hai nghiệm x = 2 và x = 3 của tam thức', points: 0.25, keywords: ['x = 2', 'x=2', 'x = 3', 'x=3'], penaltyTip: 'Cần ghi rõ bước tìm nghiệm của tam thức bậc hai.' },
+        { label: 'Xét dấu tam thức (a = 1 > 0: trong trái âm, ngoài cùng dương)', points: 0.5, keywords: ['a = 1 > 0', 'trong trai', 'xet dau', 'bang xet dau', 'am trong'], penaltyTip: 'Thiếu lập luận xét dấu hoặc bảng xét dấu sẽ bị trừ 0,25–0,5đ.' },
+        { label: 'Kết luận đúng tập nghiệm đoạn S = [2; 3] (có dấu ngoặc vuông)', points: 0.25, keywords: ['[2; 3]', '[2, 3]', '2 <= x <= 3', 'tap nghiem'], penaltyTip: 'Bất phương trình có dấu ≤ phải lấy ngoặc vuông [2; 3], viết (2; 3) mất 0,25đ!' }
+      ]
+    },
+    {
+      id: 'rub-b10-1', subject: 'bio', grade: 10, subjLabel: 'Sinh học 10',
+      title: 'So sánh tế bào nhân sơ và tế bào nhân thực',
+      samplePartial: 'Tế bào nhân thực lớn hơn tế bào nhân sơ.',
+      criteria: [
+        { label: 'Điểm giống: đều có màng sinh chất, tế bào chất và ribôxôm', points: 0.25, keywords: ['mang sinh chat', 'te bao chat', 'riboxom', 'giong'], penaltyTip: 'Đề "So sánh" luôn phải có cả điểm GIỐNG và điểm KHÁC.' },
+        { label: 'Khác nhau về nhân: nhân sơ chưa có màng nhân, nhân thực có màng nhân', points: 0.5, keywords: ['mang nhan', 'vung nhan', 'chua co mang'], penaltyTip: 'Từ khóa bắt buộc số 1: "màng nhân".' },
+        { label: 'Khác nhau về bào quan: nhân thực có hệ thống bào quan có màng bao bọc', points: 0.25, keywords: ['bao quan', 'co mang', 'ti the', 'luoi noi chat'], penaltyTip: 'Cần nêu sự có mặt của các bào quan có màng ở tế bào nhân thực.' }
+      ]
+    },
+    {
+      id: 'rub-h10-1', subject: 'hist', grade: 10, subjLabel: 'Lịch sử 10',
+      title: 'Nêu thành tựu tiêu biểu của văn minh Đại Việt thời Lý – Trần',
+      samplePartial: 'Thời Lý Trần có xây Văn Miếu và đánh thắng quân Nguyên Mông.',
+      criteria: [
+        { label: 'Giáo dục & chữ viết: dựng Văn Miếu (1070), Quốc Tử Giám (1076), xuất hiện chữ Nôm', points: 0.5, keywords: ['van mieu', 'quoc tu giam', 'chu nom', '1070', '1076'], penaltyTip: 'Ghi rõ Văn Miếu – Quốc Tử Giám và chữ Nôm.' },
+        { label: 'Tư tưởng – tôn giáo: Phật giáo phát triển cực thịnh (Thiền phái Trúc Lâm), dung hòa Tam giáo', points: 0.25, keywords: ['phat giao', 'truc lam', 'tam giao'], penaltyTip: 'Nhắc tới Thiền phái Trúc Lâm thời Trần là từ khóa ăn điểm cao.' },
+        { label: 'Kiến trúc – nghệ thuật: Hoàng thành Thăng Long, Chùa Một Cột, Tháp Phổ Minh', points: 0.25, keywords: ['thang long', 'mot cot', 'pho minh', 'kien truc'], penaltyTip: 'Đưa ít nhất 1–2 công trình kiến trúc tiêu biểu.' }
+      ]
+    },
+    {
+      id: 'rub-g10-1', subject: 'geo', grade: 10, subjLabel: 'Địa lí 10',
+      title: 'Phân biệt quá trình nội lực và ngoại lực trong hình thành địa hình Trái Đất',
+      samplePartial: 'Nội lực từ bên trong còn ngoại lực từ bên ngoài.',
+      criteria: [
+        { label: 'Nguồn năng lượng: nội lực từ lòng Trái Đất (phân hủy phóng xạ), ngoại lực từ bức xạ Mặt Trời', points: 0.5, keywords: ['long trai dat', 'phong xa', 'mat troi', 'buc xa'], penaltyTip: 'Phải chỉ rõ NGUỒN NĂNG LƯỢNG của từng lực.' },
+        { label: 'Tác động trái ngược: nội lực làm gồ ghề bề mặt, ngoại lực san bằng/bồi tụ', points: 0.5, keywords: ['go ghe', 'san bang', 'boi tu', 'phong hoa', 'xam thuc'], penaltyTip: 'Nêu rõ cặp xu hướng: làm gồ ghề ↔ san bằng địa hình.' }
+      ]
+    },
+    {
+      id: 'rub-c11-1', subject: 'chem', grade: 11, subjLabel: 'Hóa học 11',
+      title: 'Vận dụng nguyên lí Le Chatelier: tăng áp suất ảnh hưởng thế nào đến cân bằng N₂ + 3H₂ ⇌ 2NH₃?',
+      samplePartial: 'Tăng áp suất thì cân bằng chuyển dịch sang phải.',
+      criteria: [
+        { label: 'So sánh tổng số mol khí hai vế: vế trái 4 mol khí > vế phải 2 mol khí', points: 0.5, keywords: ['4 mol', '2 mol', 'so mol khi', 'giam so mol'], penaltyTip: 'Phải đếm rõ số mol khí hai vế (1 + 3 = 4 > 2) trước khi kết luận!' },
+        { label: 'Áp dụng nguyên lí Le Chatelier: tăng áp suất ⇒ chuyển dịch theo chiều giảm số mol khí', points: 0.25, keywords: ['le chatelier', 'giam ap suat', 'giam so mol'], penaltyTip: 'Ghi tên nguyên lí chuyển dịch cân bằng Le Chatelier.' },
+        { label: 'Kết luận cân bằng chuyển dịch theo chiều thuận (tạo thêm NH₃)', points: 0.25, keywords: ['chieu thuan', 'nh3', 'sang phai'], penaltyTip: 'Nêu rõ chiều thuận và sản phẩm NH₃ tăng.' }
+      ]
+    },
+    {
+      id: 'rub-b11-1', subject: 'bio', grade: 11, subjLabel: 'Sinh học 11',
+      title: 'Giải thích vì sao tưới phân quá nhiều (nồng độ cao) làm cây bị héo',
+      samplePartial: 'Tưới nhiều phân quá làm rễ cây bị cháy nên héo.',
+      criteria: [
+        { label: 'Nồng độ chất tan trong dung dịch đất cao hơn dịch bào rễ (môi trường ưu trương)', points: 0.5, keywords: ['uu truong', 'nong do cao', 'dich bao', 'ap suat tham thau'], penaltyTip: 'Từ khóa bắt buộc Sinh 11: "môi trường ưu trương / áp suất thẩm thấu".' },
+        { label: 'Nước thẩm thấu ngược từ rễ ra đất (tế bào rễ mất nước / co nguyên sinh)', points: 0.5, keywords: ['tham thau', 'mat nuoc', 'co nguyen sinh', 'tu re ra dat'], penaltyTip: 'Giải thích cơ chế nước đi từ nơi thế nước cao sang thế nước thấp.' }
+      ]
+    },
+    {
+      id: 'rub-l11-1', subject: 'lit', grade: 11, subjLabel: 'Ngữ văn 11',
+      title: 'Nêu ngắn gọn giá trị nhân đạo trong tác phẩm Truyện Kiều (Nguyễn Du)',
+      samplePartial: 'Nguyễn Du rất thương xót cho số phận bất hạnh của Thúy Kiều.',
+      criteria: [
+        { label: 'Thương cảm sâu sắc trước nỗi đau khổ, bất hạnh của con người (đặc biệt người phụ nữ)', points: 0.25, keywords: ['thuong cam', 'bat hanh', 'phu nu', 'xot xa'], penaltyTip: 'Ý 1 của giá trị nhân đạo: lòng thương cảm.' },
+        { label: 'Lên án, tố cáo thế lực phong kiến tàn bạo và đồng tiền chà đạp nhân phẩm', points: 0.5, keywords: ['to cao', 'len an', 'phong kien', 'dong tien', 'cha dap'], penaltyTip: 'Thiếu vế TỐ CÁO thế lực tàn bạo là thiếu nửa điểm giá trị nhân đạo!' },
+        { label: 'Ngợi ca vẻ đẹp phẩm chất, tài năng và khát vọng tự do, tình yêu chân chính', points: 0.25, keywords: ['ngoi ca', 'khat vong', 'tu do', 'pham chat', 'tai nang'], penaltyTip: 'Đủ 3 vế nhân đạo: Thương cảm – Tố cáo – Ngợi ca/Khát vọng.' }
+      ]
+    },
+    {
+      id: 'rub-h11-1', subject: 'hist', grade: 11, subjLabel: 'Lịch sử 11',
+      title: 'Nêu ý nghĩa lịch sử của chiến thắng Bạch Đằng năm 938 (Ngô Quyền)',
+      samplePartial: 'Ngô Quyền đánh bại quân Nam Hán năm 938.',
+      criteria: [
+        { label: 'Đập tan hoàn toàn mưu đồ xâm lược của quân Nam Hán', points: 0.25, keywords: ['nam han', 'dap tan', 'xam luoc'], penaltyTip: 'Nêu rõ đối tượng bị đánh bại là quân Nam Hán.' },
+        { label: 'Chấm dứt vĩnh viễn hơn 1000 năm Bắc thuộc', points: 0.5, keywords: ['1000 nam', 'nghin nam', 'bac thuoc', 'cham dut'], penaltyTip: 'Từ khóa bắt buộc: "chấm dứt hơn 1000 năm Bắc thuộc".' },
+        { label: 'Mở ra thời kỳ độc lập, tự chủ lâu dài của dân tộc Việt Nam', points: 0.25, keywords: ['doc lap', 'tu chu', 'lau dai', 'thoi ky moi'], penaltyTip: 'Ghi đủ vế "mở ra kỷ nguyên/thời kỳ độc lập tự chủ lâu dài".' }
+      ]
+    },
+    {
+      id: 'rub-g11-1', subject: 'geo', grade: 11, subjLabel: 'Địa lí 11',
+      title: 'Phân tích thuận lợi và khó khăn của vị trí địa lí Nhật Bản đối với kinh tế',
+      samplePartial: 'Nhật Bản có nhiều biển nên thuận lợi đánh cá nhưng hay có động đất.',
+      criteria: [
+        { label: 'Thuận lợi: quốc đảo nằm ở Đông Á, giáp Thái Bình Dương thuận lợi phát triển kinh tế biển, cảng biển và giao thương quốc tế', points: 0.5, keywords: ['thai binh duong', 'cang bien', 'giao thuong', 'kinh te bien', 'dong a'], penaltyTip: 'Nêu rõ lợi thế giao thương biển và ngư trường lớn.' },
+        { label: 'Khó khăn: nằm trên vành đai lửa Thái Bình Dương ⇒ nhiều động đất, núi lửa, sóng thần, bão', points: 0.5, keywords: ['vanh dai lua', 'dong dat', 'song than', 'nui lua'], penaltyTip: 'Từ khóa ăn điểm: "vành đai lửa Thái Bình Dương".' }
+      ]
+    },
+    {
+      id: 'rub-p12-1', subject: 'phys', grade: 12, subjLabel: 'Vật lí 12',
+      title: 'Tính nhiệt lượng cần cung cấp để đun 2 kg nước từ 20 °C lên 100 °C (c = 4200 J/kg.K)',
+      samplePartial: 'Q = 2 * 4200 * 80 = 672000.',
+      criteria: [
+        { label: 'Viết công thức Q = m·c·Δt (với Δt = 100 - 20 = 80 °C)', points: 0.5, keywords: ['m.c', 'mc', 'm*c', 'delta t', '100 - 20', '80'], penaltyTip: 'Luôn viết công thức Q = m·c·Δt trước khi thay số.' },
+        { label: 'Tính đúng kết quả 672000 J (hoặc 672 kJ) kèm ĐƠN VỊ Jun (J/kJ)', points: 0.5, keywords: ['672000 j', '672000j', '672 kj', '672kj', 'jun'], penaltyTip: 'Thiếu đơn vị J hoặc kJ bị trừ ngay 0,25đ!' }
+      ]
+    },
+    {
+      id: 'rub-l12-1', subject: 'lit', grade: 12, subjLabel: 'Ngữ văn 12',
+      title: 'Nêu giá trị lịch sử và nghệ thuật của Tuyên ngôn Độc lập (Hồ Chí Minh)',
+      samplePartial: 'Tuyên ngôn Độc lập tuyên bố Việt Nam độc lập trước thế giới.',
+      criteria: [
+        { label: 'Giá trị lịch sử: khai sinh nước Việt Nam Dân chủ Cộng hòa (2/9/1945), khẳng định quyền độc lập tự do thiêng liêng', points: 0.5, keywords: ['2/9/1945', 'khai sinh', 'dan chu cong hoa', 'doc lap'], penaltyTip: 'Ghi rõ mốc 2/9/1945 và tên nước Việt Nam Dân chủ Cộng hòa.' },
+        { label: 'Giá trị nghệ thuật: lập luận chặt chẽ, dẫn chứng xác thực (Tuyên ngôn Mỹ, Pháp), ngôn ngữ hùng hồn đanh thép', points: 0.5, keywords: ['lap luan', 'chat che', 'dan chung', 'hung hon', 'danh thep'], penaltyTip: 'Luôn nêu đủ cả hai vế: Giá trị lịch sử + Giá trị nghệ thuật chính luận.' }
       ]
     }
   ];
@@ -9899,9 +10346,14 @@ canvas.sim-canvas {
     try { localStorage.setItem(rubKey(), JSON.stringify(d)); } catch (_) {}
   }
 
+  let rubGrade = 'all';
   let rubIdx = 0;
   let rubText = '';
   let rubScanResult = null;
+  function getFilteredRubric() {
+    const list = rubGrade === 'all' ? RUBRIC_PROMPTS : RUBRIC_PROMPTS.filter((p) => Number(p.grade) === Number(rubGrade));
+    return list.length ? list : RUBRIC_PROMPTS;
+  }
 
   function scanRubric(item, answerText) {
     const normAns = normVN(answerText);
@@ -9924,7 +10376,9 @@ canvas.sim-canvas {
     if (!ov) return;
     ov.classList.remove('hidden');
     const prog = loadRubProg();
-    const item = RUBRIC_PROMPTS[rubIdx] || RUBRIC_PROMPTS[0];
+    const list = getFilteredRubric();
+    if (rubIdx >= list.length) rubIdx = 0;
+    const item = list[rubIdx] || RUBRIC_PROMPTS[0];
 
     ov.innerHTML = `
       <div class="unique-shell">
@@ -9940,9 +10394,14 @@ canvas.sim-canvas {
         </div>
 
         <section class="ed-card mb-3">
+          <div class="row-wrap mb-2" style="gap:6px;">
+            ${[['all', `Cả 3 lớp (${RUBRIC_PROMPTS.length})`], [10, 'Lớp 10'], [11, 'Lớp 11'], [12, 'Lớp 12']].map(([g, lbl]) => `
+              <button type="button" class="btn ${String(rubGrade) === String(g) ? 'btn-primary' : 'btn-outline'} btn-xs" onclick="RubricScannerModule.setGrade('${g}')">${lbl}</button>
+            `).join('')}
+          </div>
           <label for="rub-select" style="font-weight:700;font-size:13px;display:block;margin-bottom:5px;">Chọn đề tự luận hay mất điểm oan:</label>
           <select id="rub-select" class="input" onchange="RubricScannerModule.selectPrompt(Number(this.value))">
-            ${RUBRIC_PROMPTS.map((p, i) => `<option value="${i}" ${i === rubIdx ? 'selected' : ''}>[${p.subjLabel}] ${global.UI.escapeHTML(p.title)}</option>`).join('')}
+            ${list.map((p, i) => `<option value="${i}" ${i === rubIdx ? 'selected' : ''}>[${p.subjLabel}] ${global.UI.escapeHTML(p.title)}</option>`).join('')}
           </select>
 
           <div class="mt-3" style="padding:11px 13px;border-radius:11px;background:var(--surface-alt);border:1px solid var(--border);">
@@ -9999,16 +10458,19 @@ canvas.sim-canvas {
     loadProgress: loadRubProg,
     open: () => { rubScanResult = null; renderRubricScanner(); },
     close: closeOv,
+    setGrade: (g) => { rubGrade = g === 'all' ? 'all' : Number(g); rubIdx = 0; rubText = ''; rubScanResult = null; renderRubricScanner(); },
     selectPrompt: (i) => { rubIdx = i; rubText = ''; rubScanResult = null; renderRubricScanner(); },
     setText: (v) => { rubText = v; },
     fillSample: () => {
-      const item = RUBRIC_PROMPTS[rubIdx] || RUBRIC_PROMPTS[0];
+      const list = getFilteredRubric();
+      const item = list[rubIdx] || RUBRIC_PROMPTS[0];
       rubText = item.samplePartial;
       rubScanResult = scanRubric(item, rubText);
       renderRubricScanner();
     },
     scan: () => {
-      const item = RUBRIC_PROMPTS[rubIdx] || RUBRIC_PROMPTS[0];
+      const list = getFilteredRubric();
+      const item = list[rubIdx] || RUBRIC_PROMPTS[0];
       rubScanResult = scanRubric(item, rubText);
       if (rubScanResult.fullScore) {
         const prog = loadRubProg();
@@ -10195,6 +10657,274 @@ canvas.sim-canvas {
       else if (target === 'goal' && global.GoalCompassModule) global.GoalCompassModule.open();
     },
     close: closeGuide
+  };
+})(window);
+
+
+/* ============================================================================
+   V13 QUICK VISUAL LAB — CẢI TỔ TRỰC QUAN 1 CHẠM CHO ĐIỆN THOẠI & MÁY TÍNH
+   (Hóa học động + Con lắc lò xo Canvas 60fps + Bảng Lai Menđen)
+============================================================================ */
+(function (global) {
+  let sub = 'chem'; // 'chem' | 'phys' | 'bio'
+  let chemIdx = 0;
+  let physA = 6;    // cm (2..10)
+  let physW = 3;    // rad/s (1..6)
+  let physRaf = null;
+  let physT = 0;
+  let bioCross = 'Aa_Aa';
+
+  const QUICK_CHEM = [
+    {
+      name: 'Na + H₂O (Kim loại kiềm tác dụng nước)', grade: 12,
+      eq: '2Na + 2H₂O → 2NaOH + H₂↑',
+      color: 'rgba(244, 114, 182, 0.72)', bubbles: true, precip: '', temp: 68,
+      obs: 'Mẩu Na nóng chảy thành giọt tròn chạy trên mặt nước, sủi bọt khí H₂ mạnh, tỏa nhiệt. Nhỏ phenolphtalein dung dịch chuyển màu HỒNG (tạo bazơ NaOH).'
+    },
+    {
+      name: 'Fe + CuSO₄ (Kim loại đẩy kim loại)', grade: 12,
+      eq: 'Fe + CuSO₄ → FeSO₄ + Cu↓',
+      color: 'rgba(134, 239, 172, 0.65)', bubbles: false, precip: '#B45309', temp: 29,
+      obs: 'Dung dịch xanh lam (CuSO₄) nhạt dần sang xanh lục nhạt (FeSO₄), đồng thời có lớp kim loại ĐỒNG (Cu) màu đỏ nâu bám lên đinh sắt và lắng đáy.'
+    },
+    {
+      name: 'Zn + 2HCl (Kim loại tác dụng axit)', grade: 10,
+      eq: 'Zn + 2HCl → ZnCl₂ + H₂↑',
+      color: 'rgba(203, 213, 225, 0.45)', bubbles: true, precip: '', temp: 42,
+      obs: 'Viên kẽm tan dần, xuất hiện nhiều bọt khí không màu (H₂) bay lên mạnh, thành ống nghiệm ấm dần lên (phản ứng tỏa nhiệt).'
+    },
+    {
+      name: 'AgNO₃ + NaCl (Nhận biết ion Cl⁻)', grade: 10,
+      eq: 'AgNO₃ + NaCl → AgCl↓ + NaNO₃',
+      color: 'rgba(226, 232, 240, 0.55)', bubbles: false, precip: '#F8FAFC', temp: 25,
+      obs: 'Xuất hiện ngay kết tủa TRẮNG đục AgCl lắng xuống đáy ống nghiệm (không tan trong axit mạnh, chuyển xám khi ra ánh sáng).'
+    },
+    {
+      name: 'CuSO₄ + 2NaOH (Tạo kết tủa xanh lam)', grade: 11,
+      eq: 'CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄',
+      color: 'rgba(56, 189, 248, 0.45)', bubbles: false, precip: '#0284C7', temp: 26,
+      obs: 'Tạo ngay kết tủa keo màu XANH LAM đậm Cu(OH)₂ không tan trong nước, lắng xuống đáy bình.'
+    },
+    {
+      name: 'CaCO₃ + 2HCl (Đá vôi gặp axit)', grade: 11,
+      eq: 'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑',
+      color: 'rgba(241, 245, 249, 0.5)', bubbles: true, precip: '', temp: 28,
+      obs: 'Mẩu đá vôi (CaCO₃) tan dần và sủi bọt khí CO₂ không màu mạnh (làm đục nước vôi trong Ca(OH)₂).'
+    }
+  ];
+
+  const BIO_CROSSES = {
+    'Aa_Aa': { label: 'P: Aa × Aa (Cơ bản Menđen)', p1: ['A', 'a'], p2: ['A', 'a'], kg: '1 AA : 2 Aa : 1 aa', kh: '3 Trội : 1 Lặn (75% : 25%)' },
+    'Aa_aa': { label: 'P: Aa × aa (Lai phân tích)', p1: ['A', 'a'], p2: ['a', 'a'], kg: '1 Aa : 1 aa', kh: '1 Trội : 1 Lặn (50% : 50%)' },
+    'AA_aa': { label: 'P: AA × aa (Đồng hợp tương phản)', p1: ['A', 'A'], p2: ['a', 'a'], kg: '100% Aa', kh: '100% Trội (đồng tính)' },
+    'AA_Aa': { label: 'P: AA × Aa', p1: ['A', 'A'], p2: ['A', 'a'], kg: '1 AA : 1 Aa', kh: '100% Trội' }
+  };
+
+  function stop() {
+    if (physRaf) { cancelAnimationFrame(physRaf); physRaf = null; }
+  }
+
+  function startPhysCanvas() {
+    stop();
+    const cv = document.getElementById('qlab-phys-canvas');
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    const history = [];
+
+    function frame() {
+      if (!document.getElementById('qlab-phys-canvas')) { stop(); return; }
+      physT += 0.032;
+      const x = physA * Math.cos(physW * physT);
+      history.unshift(x);
+      if (history.length > 180) history.pop();
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#0B1220';
+      ctx.fillRect(0, 0, W, H);
+
+      // Left zone: Vertical spring-mass oscillator
+      const cx = 62, cy0 = H / 2;
+      const yMass = cy0 - x * 6.2;
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - 22, 12); ctx.lineTo(cx + 22, 12);
+      ctx.stroke();
+
+      // Spring zig-zag
+      ctx.strokeStyle = '#94A3B8';
+      ctx.beginPath();
+      ctx.moveTo(cx, 12);
+      const coils = 8;
+      for (let i = 1; i <= coils; i++) {
+        const py = 12 + ((yMass - 14 - 12) * i) / coils;
+        const px = cx + (i % 2 === 0 ? -9 : 9);
+        ctx.lineTo(px, py);
+      }
+      ctx.lineTo(cx, yMass - 12);
+      ctx.stroke();
+
+      // Equilibrium line
+      ctx.strokeStyle = 'rgba(20, 184, 166, 0.35)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(18, cy0); ctx.lineTo(W - 10, cy0); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Mass block
+      ctx.fillStyle = '#14B8A6';
+      ctx.beginPath();
+      ctx.arc(cx, yMass, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('m', cx, yMass + 4);
+
+      // Right zone: Real-time x(t) waveform
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let i = 0; i < history.length; i++) {
+        const gx = 120 + i * ((W - 130) / 180);
+        const gy = cy0 - history[i] * 6.2;
+        if (i === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '11px monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`x(t) = ${x.toFixed(1)} cm`, 122, 20);
+
+      physRaf = requestAnimationFrame(frame);
+    }
+    physRaf = requestAnimationFrame(frame);
+  }
+
+  function render(container) {
+    if (!container) return;
+    stop();
+
+    const subBar = `
+      <div class="lab-subtabs">
+        <button type="button" class="btn ${sub === 'chem' ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="QuickLabV13.setSub('chem')">🧪 Bình Phản ứng Động (6 bài)</button>
+        <button type="button" class="btn ${sub === 'phys' ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="QuickLabV13.setSub('phys')">⚡ Con lắc &amp; Đồ thị x(t)</button>
+        <button type="button" class="btn ${sub === 'bio' ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="QuickLabV13.setSub('bio')">🧬 Bảng Lai Menđen</button>
+      </div>
+    `;
+
+    if (sub === 'chem') {
+      const rx = QUICK_CHEM[chemIdx] || QUICK_CHEM[0];
+      const bubblesHtml = rx.bubbles
+        ? [22, 45, 70, 96, 118].map((left, i) => `<span class="qlab-bubble" style="left:${left}px;animation-delay:${(i * 0.27).toFixed(2)}s;"></span>`).join('')
+        : '';
+      container.innerHTML = subBar + `
+        <div class="qlab-stage mb-3">
+          <div class="row-between mb-2" style="gap:6px;flex-wrap:wrap;">
+            <span class="badge badge-teal">Hóa học Lớp ${rx.grade} • Kết nối tri thức</span>
+            <span class="badge badge-amber font-mono-num">🌡️ Nhiệt kế: ${rx.temp} °C</span>
+          </div>
+          <div class="qlab-beaker-wrap" aria-label="Bình thí nghiệm hóa học trực quan">
+            <div class="qlab-liquid" style="background:${rx.color};"></div>
+            ${rx.precip ? `<div class="qlab-precip" style="background:${rx.precip};"></div>` : ''}
+            ${bubblesHtml}
+          </div>
+          <div style="text-align:center;font-weight:700;font-size:15.5px;color:#5EEAD4;margin:6px 0;">${rx.eq}</div>
+          <div style="font-size:13px;line-height:1.5;color:#E2E8F0;background:rgba(15,23,42,0.55);padding:10px 12px;border-radius:11px;">
+            👁️ <strong>Hiện tượng quan sát:</strong> ${rx.obs}
+          </div>
+        </div>
+        <div class="ed-card">
+          <div style="font-weight:700;font-size:13.5px;margin-bottom:8px;">Chọn 1 chạm thí nghiệm để đổ hóa chất vào bình:</div>
+          <div class="unique-strip-grid">
+            ${QUICK_CHEM.map((c, idx) => `
+              <button type="button" class="btn ${idx === chemIdx ? 'btn-primary' : 'btn-outline'} btn-sm" style="min-height:44px;justify-content:flex-start;text-align:left;" onclick="QuickLabV13.setChem(${idx})">
+                🧪 ${c.name}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (sub === 'phys') {
+      const T = (2 * Math.PI / physW).toFixed(2);
+      const f = (physW / (2 * Math.PI)).toFixed(2);
+      const vmax = (physW * physA).toFixed(1);
+      const amax = (physW * physW * physA).toFixed(1);
+      container.innerHTML = subBar + `
+        <div class="qlab-stage mb-3">
+          <div class="row-between mb-2" style="gap:6px;flex-wrap:wrap;">
+            <span class="badge badge-teal">Vật lí 11 • Dao động điều hòa</span>
+            <span class="badge badge-amber font-mono-num">x = ${physA}·cos(${physW}t) cm</span>
+          </div>
+          <canvas id="qlab-phys-canvas" width="340" height="175" style="width:100%;max-width:460px;display:block;margin:0 auto;border-radius:12px;border:1px solid #334155;"></canvas>
+          <div class="grid-2 mt-3 font-mono-num" style="gap:8px;font-size:12.5px;">
+            <div style="padding:8px 10px;border-radius:10px;background:rgba(15,23,42,0.6);">Chu kì T = <strong>${T} s</strong> • f = <strong>${f} Hz</strong></div>
+            <div style="padding:8px 10px;border-radius:10px;background:rgba(15,23,42,0.6);">v_max = <strong>${vmax} cm/s</strong> • a_max = <strong>${amax} cm/s²</strong></div>
+          </div>
+        </div>
+        <div class="ed-card">
+          <div class="stack-sm">
+            <div>
+              <div class="row-between" style="font-size:13px;"><strong>Biên độ A (cm):</strong><span class="font-mono-num">${physA} cm</span></div>
+              <input type="range" min="2" max="10" step="1" value="${physA}" class="w-full" oninput="QuickLabV13.setPhysA(Number(this.value))" />
+            </div>
+            <div>
+              <div class="row-between" style="font-size:13px;"><strong>Tần số góc ω (rad/s):</strong><span class="font-mono-num">${physW} rad/s</span></div>
+              <input type="range" min="1" max="6" step="0.5" value="${physW}" class="w-full" oninput="QuickLabV13.setPhysW(Number(this.value))" />
+            </div>
+          </div>
+        </div>
+      `;
+      startPhysCanvas();
+    } else {
+      const cr = BIO_CROSSES[bioCross] || BIO_CROSSES['Aa_Aa'];
+      const combine = (g1, g2) => (g1 === 'a' && g2 === 'A') ? 'Aa' : (g1 + g2);
+      container.innerHTML = subBar + `
+        <div class="qlab-stage mb-3">
+          <div class="row-between mb-2" style="gap:6px;flex-wrap:wrap;">
+            <span class="badge badge-teal">Sinh học 12 • Quy luật Menđen</span>
+            <span class="badge badge-amber">${cr.label}</span>
+          </div>
+          <table class="punnett-tbl">
+            <tr><th>♀ \\ ♂</th><th>${cr.p2[0]}</th><th>${cr.p2[1]}</th></tr>
+            ${cr.p1.map((g1) => `
+              <tr>
+                <th>${g1}</th>
+                ${cr.p2.map((g2) => {
+                  const geno = combine(g1, g2);
+                  const isRec = geno === 'aa';
+                  return `<td style="background:${isRec ? 'rgba(251,113,133,0.22)' : 'rgba(74,222,128,0.2)'};color:${isRec ? '#FDA4AF' : '#86EFAC'};">${geno} (${isRec ? 'Lặn' : 'Trội'})</td>`;
+                }).join('')}
+              </tr>
+            `).join('')}
+          </table>
+          <div class="mt-2" style="font-size:13px;text-align:center;">
+            <div>🧬 Tỉ lệ kiểu gen F₁: <strong>${cr.kg}</strong></div>
+            <div>🌱 Tỉ lệ kiểu hình F₁: <strong>${cr.kh}</strong></div>
+          </div>
+        </div>
+        <div class="ed-card">
+          <div style="font-weight:700;font-size:13.5px;margin-bottom:8px;">Chọn nhanh phép lai bố mẹ (P):</div>
+          <div class="row-wrap" style="gap:8px;">
+            ${Object.entries(BIO_CROSSES).map(([k, v]) => `
+              <button type="button" class="btn ${bioCross === k ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="QuickLabV13.setBio('${k}')">${v.label}</button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  global.QuickLabV13 = {
+    chemCount: QUICK_CHEM.length,
+    render,
+    stop,
+    setSub: (s) => { sub = s; render(document.getElementById('lab-body')); },
+    setChem: (i) => { chemIdx = i; render(document.getElementById('lab-body')); },
+    setPhysA: (v) => { physA = v; render(document.getElementById('lab-body')); },
+    setPhysW: (v) => { physW = v; render(document.getElementById('lab-body')); },
+    setBio: (k) => { bioCross = k; render(document.getElementById('lab-body')); }
   };
 })(window);
 

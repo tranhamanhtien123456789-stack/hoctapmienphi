@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hoctapmienphi-v12';
+const CACHE_NAME = 'hoctapmienphi-v13';
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
 const ASSETS = [
   './',
