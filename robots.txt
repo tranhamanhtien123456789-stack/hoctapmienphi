@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tranhamanhtien123456789-stack.github.io/hoctapmienphi/sitemap.xml
